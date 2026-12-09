@@ -1,0 +1,164 @@
+<!-- ============================ IX ============================ -->
+<section class="ch wrap" id="ch9" data-n="IX" data-title="Notation complexe d’un signal" data-kw="notation complexe fresnel vecteur somme jomega derivation anti bruit casque">
+  <div class="ch-head"><div class="eyebrow"><span class="roman">IX</span> Partie B · Le régime sinusoïdal</div>
+  <h2 class="ch-title">Notation complexe d’un signal sinusoïdal</h2></div>
+  <div class="key"><div class="lbl">L’idée clé</div><p>Dans un circuit, tout oscille à la <b>même fréquence</b>. Il ne reste que deux informations par grandeur : sa <b>valeur efficace</b> et sa <b>phase</b>. On les range dans un nombre complexe.</p></div>
+
+  <h3 class="sub"><span class="k">1</span>Associer un nombre complexe à une sinusoïde</h3>
+  <p>Dans un circuit en régime sinusoïdal, toutes les tensions et tous les courants ont <b>la même fréquence</b> que le générateur. Seules changent, d’une grandeur à l’autre, la valeur efficace et la phase. On résume donc chaque grandeur par ces deux informations, rangées dans un nombre complexe.</p>
+  <div class="box def">
+    <div class="box-h"><span class="tag">Définition 16</span><h4>Grandeur complexe associée</h4></div>
+    <p>À la tension \(u(t)=U\sqrt{2}\cos(\omega t+\varphi)\), de valeur efficace \(U\), on associe le nombre complexe</p>
+    \[\boxed{\underline{U}=U\,e^{j\varphi}=[\,U\,;\,\varphi\,]}\]
+    <ul class="clean"><li>son <b>module</b> est la <b>valeur efficace</b> : \(|\underline{U}|=U\) ;</li><li>son <b>argument</b> est la <b>phase à l’origine</b> : \(\arg(\underline{U})=\varphi\).</li></ul>
+    <p>De même, on associe \(\underline{I}=I\,e^{j\varphi_i}\) au courant \(i(t)=I\sqrt{2}\cos(\omega t+\varphi_i)\).</p>
+  </div>
+  <div class="call note"><div class="lbl">Remarque</div>Certains ouvrages prennent pour module l’<b>amplitude</b> \(\hat{U}\) au lieu de la valeur efficace. Les deux conventions donnent les mêmes rapports et les mêmes déphasages : il suffit de ne pas les mélanger dans un même calcul. La pulsation \(\omega\) n’apparaît pas dans \(\underline{U}\) : il faut la connaître par ailleurs pour revenir à \(u(t)\).</div>
+  <div class="call ex"><div class="lbl">Exemple</div>
+    \(u(t)=10\sqrt{2}\cos\left(100\pi t+\frac{\pi}{6}\right)\) (en V) \(\longleftrightarrow\) \(\underline{U}=\left[10\,;\,\frac{\pi}{6}\right]=10\,e^{j\pi/6}\approx 8{,}66+5j\) (en V).<br>
+    Réciproquement, à \(\omega=2000~\mathrm{rad}\,\mathrm{s}^{-1}\), \(\underline{I}=\left[0{,}2\,;\,-\frac{\pi}{2}\right]\) (en A) correspond à \(i(t)=0{,}2\sqrt{2}\cos\left(2000\,t-\frac{\pi}{2}\right)=0{,}28\sin(2000\,t)\).
+  </div>
+  <div class="call tip"><div class="lbl">Astuce</div>Pour passer de \(u(t)\) à \(\underline{U}\) : <b>divise le nombre devant le cos par \(\sqrt{2}\)</b> (module), <b>recopie la phase</b> (argument), <b>oublie \(\omega\)</b>. Dans l’autre sens : multiplie par \(\sqrt{2}\) et remets \(\omega t\).</div>
+
+  <h3 class="sub"><span class="k">2</span>La représentation de Fresnel</h3>
+  <div class="box def">
+    <div class="box-h"><span class="tag">Définition 17</span><h4>Vecteur de Fresnel</h4></div>
+    <p>Le <b>vecteur de Fresnel</b> d’une grandeur sinusoïdale est le vecteur qui représente son nombre complexe associé dans le plan complexe : sa longueur est la valeur efficace, son angle avec l’axe horizontal est la phase à l’origine. Le <b>déphasage</b> entre deux grandeurs est l’<b>angle entre leurs vecteurs</b> : \(\Delta\varphi=\arg(\underline{U}_2)-\arg(\underline{U}_1)\).</p>
+  </div>
+  <div class="call note"><div class="lbl">Remarque</div>Ce vecteur est l’image « figée à \(t=0\) » du point \(M\) qui tourne sur le cercle trigonométrique (partie I). Tous les vecteurs d’un circuit tournent ensemble à la vitesse \(\omega\), et leurs angles relatifs restent les mêmes.</div>
+
+  <h3 class="sub"><span class="k">3</span>Additionner deux signaux de même fréquence</h3>
+  <div class="box prop">
+    <div class="box-h"><span class="tag">Propriété 14</span><h4>Somme de sinusoïdes de même fréquence</h4></div>
+    <p>La somme de deux sinusoïdes de même fréquence est une sinusoïde de <b>même fréquence</b>. Sa grandeur complexe est la <b>somme des grandeurs complexes</b> : si \(u=u_1+u_2\), alors \(\underline{U}=\underline{U}_1+\underline{U}_2\). Graphiquement, on ajoute les vecteurs de Fresnel bout à bout.</p>
+  </div>
+  <div class="call warn"><div class="lbl">Attention</div>On n’ajoute <b>pas</b> les valeurs efficaces, sauf si les signaux sont en phase : en général \(U\neq U_1+U_2\).</div>
+  <div class="sim">
+    <div class="sim-h"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20h10"/><path d="M14 20V8"/><path d="M4 20 14 8"/></svg></span><div><div class="over">Simulation · Figure 13</div><h4>Fresnel en action</h4><p>Règle \(\underline{U}_1\) (bleu) et \(\underline{U}_2\) (rouge). À gauche, les vecteurs s’ajoutent bout à bout. À droite, les sinusoïdes s’additionnent point par point. Lance la rotation : chaque courbe est l’ombre de son vecteur qui tourne.</p></div></div>
+    <div class="sim-body" data-sim="fresnel"></div>
+  </div>
+  <div class="call ex"><div class="lbl">Exemple</div>\(u_1(t)=3\sqrt{2}\cos(\omega t)\) et \(u_2(t)=4\sqrt{2}\cos(\omega t+\pi/2)\) (en V), préréglage « Quadrature 3 + 4j ».
+    <ul class="clean"><li>\(\underline{U}_1=3\) et \(\underline{U}_2=4e^{j\pi/2}=4j\) ;</li><li>\(\underline{U}=3+4j\), de module \(U=5~\mathrm{V}\) et d’argument \(\varphi=\arctan(4/3)\approx 53°\) ;</li><li>donc \(u(t)=5\sqrt{2}\cos(\omega t+0{,}93)\).</li></ul>
+    Les valeurs efficaces ne s’ajoutent pas : \(5\neq 3+4\).</div>
+  <div class="call why"><div class="lbl">À quoi ça sert ?</div><b>Le casque à réduction active de bruit.</b> Un micro capte le bruit ambiant \(b(t)\). L’électronique du casque fabrique un « anti-bruit » \(a(t)\) de même fréquence et de même valeur efficace \(B\), mais <b>en opposition de phase</b>, que le haut-parleur ajoute au son. À l’oreille : \(\underline{B}+\underline{A}=B+B\,e^{j\pi}=B-B=0\). Le bruit est annulé. Essaie le préréglage « Casque anti-bruit » ci-dessus.</div>
+
+  <h3 class="sub"><span class="k">4</span>Dériver une sinusoïde : multiplier par \(j\omega\)</h3>
+  <p>Pour \(u(t)=U\sqrt{2}\cos(\omega t+\varphi)\) : \(\frac{\mathrm{d}u}{\mathrm{d}t}=-\omega U\sqrt{2}\sin(\omega t+\varphi)=\omega U\sqrt{2}\cos\left(\omega t+\varphi+\frac{\pi}{2}\right)\). La dérivée est une sinusoïde de même fréquence, de valeur efficace <b>multipliée par \(\omega\)</b> et <b>en avance de \(\pi/2\)</b>. Sa grandeur complexe est donc \(\omega\,e^{j\pi/2}\,\underline{U}=j\omega\,\underline{U}\).</p>
+  <div class="box prop">
+    <div class="box-h"><span class="tag">Propriété 15</span><h4>Dérivation en notation complexe</h4></div>
+    \[\text{dériver par rapport au temps}\quad\longleftrightarrow\quad\text{multiplier par }j\omega.\]
+  </div>
+  <div class="call tip"><div class="lbl">Astuce</div>Dans \(j\omega\), il y a les deux effets de la dérivée : <b>\(\omega\)</b> multiplie la valeur efficace, et <b>\(j\)</b> fait tourner d’un quart de tour (\(+\pi/2\)). La dérivée, une opération pénible, devient une simple multiplication.</div>
+</section>
+
+<!-- ============================ X ============================ -->
+<section class="ch wrap" id="ch10" data-n="X" data-title="Loi d’Ohm et impédances" data-kw="impedance loi d ohm complexe resistance bobine condensateur inductance capacite BF HF serie parallele RC">
+  <div class="ch-head"><div class="eyebrow"><span class="roman">X</span> Partie B · Le régime sinusoïdal</div>
+  <h2 class="ch-title">Loi d’Ohm en régime sinusoïdal : les impédances</h2></div>
+  <div class="key"><div class="lbl">L’idée clé</div><p>L’impédance, c’est une « résistance » qui <b>dépend de la fréquence</b> et qui <b>décale</b> le courant par rapport à la tension. Le condensateur laisse passer les aigus, la bobine les graves.</p></div>
+
+  <h3 class="sub"><span class="k">1</span>Impédance complexe d’un dipôle</h3>
+  <div class="box def">
+    <div class="box-h"><span class="tag">Définition 18</span><h4>Impédance complexe</h4></div>
+    <p>En régime sinusoïdal, un dipôle linéaire parcouru par le courant \(\underline{I}\) et soumis à la tension \(\underline{U}\) (convention récepteur) vérifie la <b>loi d’Ohm complexe</b> :</p>
+    \[\boxed{\underline{U}=\underline{Z}\,\underline{I}}\]
+    <p>\(\underline{Z}\) est l’<b>impédance complexe</b> du dipôle, en ohms (Ω). On en déduit :</p>
+    <ul class="clean"><li>pour les valeurs efficaces : \(U=Z\,I\), où \(Z=|\underline{Z}|\) est l’<b>impédance</b> du dipôle ;</li><li>pour les phases : \(\varphi=\varphi_u-\varphi_i=\arg(\underline{Z})\) est le <b>déphasage de la tension par rapport au courant</b>.</li></ul>
+  </div>
+
+  <h3 class="sub"><span class="k">2</span>Impédances de la résistance, de la bobine et du condensateur</h3>
+  <ul class="clean">
+    <li><b>Résistance</b> : \(u=Ri\) donc \(\underline{U}=R\,\underline{I}\) et \(\underline{Z}_R=R\).</li>
+    <li><b>Bobine idéale</b> d’inductance \(L\) (en henrys, H) : \(u=L\frac{\mathrm{d}i}{\mathrm{d}t}\) donc \(\underline{U}=jL\omega\,\underline{I}\) et \(\underline{Z}_L=jL\omega\).</li>
+    <li><b>Condensateur</b> de capacité \(C\) (en farads, F) : \(i=C\frac{\mathrm{d}u}{\mathrm{d}t}\) donc \(\underline{I}=jC\omega\,\underline{U}\) et \(\underline{Z}_C=\frac{1}{jC\omega}\).</li>
+  </ul>
+  <div class="box prop">
+    <div class="box-h"><span class="tag">Propriété 16</span><h4>Impédances à connaître</h4></div>
+    <div class="tbl"><table>
+      <tr><th>Dipôle</th><th>Impédance complexe \(\underline{Z}\)</th><th>Impédance \(Z=|\underline{Z}|\)</th><th>Déphasage \(\varphi=\arg(\underline{Z})\) de \(u\) par rapport à \(i\)</th></tr>
+      <tr><td>Résistance</td><td>\(R\)</td><td>\(R\)</td><td>\(0\) : \(u\) et \(i\) en phase</td></tr>
+      <tr><td>Bobine</td><td>\(jL\omega\)</td><td>\(L\omega\)</td><td>\(+\frac{\pi}{2}\) : \(u\) en avance sur \(i\)</td></tr>
+      <tr><td>Condensateur</td><td>\(\frac{1}{jC\omega}=-\frac{j}{C\omega}\)</td><td>\(\frac{1}{C\omega}\)</td><td>\(-\frac{\pi}{2}\) : \(u\) en retard sur \(i\)</td></tr>
+    </table></div>
+  </div>
+  <div class="call tip"><div class="lbl">Astuce</div>Le moyen mnémotechnique <b>« CIVIL »</b> : dans un <b>C</b>ondensateur, <b>I</b> est avant <b>V</b> (le courant est en avance) ; <b>V</b> est avant <b>I</b> dans une bobine <b>L</b> (la tension est en avance).</div>
+  <div class="sim">
+    <div class="sim-h"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 12h7M15 12h7M9 6v12M15 6v12"/></svg></span><div><div class="over">Simulation · Figure 14</div><h4>R, L ou C : balaie la fréquence</h4><p>Choisis un composant et fais varier la fréquence (échelle logarithmique). Regarde l’impédance s’envoler ou s’effondrer, le décalage entre \(u\) (bleu) et \(i\) (rouge), et l’équivalent du composant : fil ou interrupteur ouvert.</p></div></div>
+    <div class="sim-body" data-sim="impedance"></div>
+  </div>
+  <div class="call ex"><div class="lbl">Exemple</div>Un condensateur de 100 nF a une impédance \(Z_C=\frac{1}{2\pi fC}\) :
+    <ul class="clean"><li>à 50 Hz : \(Z_C=\frac{1}{2\pi\times 50\times 100\times 10^{-9}}\approx 31{,}8~\mathrm{k\Omega}\) ;</li><li>à 100 kHz : \(Z_C\approx 15{,}9~\Omega\).</li></ul>
+    Une bobine de 10 mH a une impédance \(Z_L=2\pi fL\) : 3,14 Ω à 50 Hz et 6,28 kΩ à 100 kHz.</div>
+
+  <h3 class="sub"><span class="k">3</span>Comportement en très basse et en haute fréquence</h3>
+  <p>L’impédance d’un condensateur <b>diminue</b> quand la fréquence augmente ; celle d’une bobine <b>augmente</b>. Aux fréquences extrêmes, on peut les remplacer par un fil ou par un interrupteur ouvert.</p>
+  <div class="box prop">
+    <div class="box-h"><span class="tag">Propriété 17</span><h4>Équivalences BF et HF</h4></div>
+    <div class="tbl"><table>
+      <tr><th>Dipôle</th><th>Très basse fréquence (\(f\to 0\), continu)</th><th>Haute fréquence (\(f\to\infty\))</th></tr>
+      <tr><td>Condensateur</td><td>\(Z_C\to\infty\) : <b>interrupteur ouvert</b></td><td>\(Z_C\to 0\) : <b>fil</b> (court-circuit)</td></tr>
+      <tr><td>Bobine</td><td>\(Z_L\to 0\) : <b>fil</b> (court-circuit)</td><td>\(Z_L\to\infty\) : <b>interrupteur ouvert</b></td></tr>
+    </table></div>
+  </div>
+  <figure class="fig"><canvas data-fig="bfhf" style="aspect-ratio:3.4"></canvas>
+    <figcaption><b>Figure 15</b> – Modèles équivalents d’un condensateur et d’une bobine aux fréquences extrêmes.</figcaption></figure>
+  <div class="call tip"><div class="lbl">Astuce</div>Le <b>condensateur</b> a des plaques séparées par un isolant : en continu, rien ne passe (ouvert). La <b>bobine</b> est un simple fil enroulé : en continu, c’est un fil. En HF, c’est l’inverse.</div>
+  <div class="call note"><div class="lbl">Remarque</div>Ces équivalences sont la clé du chapitre suivant : un condensateur « laisse passer » les hautes fréquences et « bloque » les basses, ce qui permet de construire des <b>filtres</b>. C’est aussi le principe du mode AC de l’oscilloscope (un condensateur en série bloque la composante continue) et des condensateurs de découplage placés près des circuits intégrés.</div>
+
+  <h3 class="sub"><span class="k">4</span>Associations d’impédances</h3>
+  <div class="box prop">
+    <div class="box-h"><span class="tag">Propriété 18</span><h4>Association série et parallèle</h4></div>
+    <p>Les impédances complexes s’associent comme les résistances :</p>
+    \[\text{en série : }\underline{Z}_{\text{éq}}=\underline{Z}_1+\underline{Z}_2\qquad\qquad\text{en parallèle : }\frac{1}{\underline{Z}_{\text{éq}}}=\frac{1}{\underline{Z}_1}+\frac{1}{\underline{Z}_2}.\]
+    <p>Les lois des mailles et des nœuds restent valables <b>avec les grandeurs complexes</b> (pas avec les valeurs efficaces).</p>
+  </div>
+  <div class="sim">
+    <div class="sim-h"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v-0M3 10h0" /><rect x="8" y="2.5" width="7" height="3" rx="1" fill="currentColor"/><path d="M19 10v4M17.5 10h3M17.5 14h3"/></svg></span><div><div class="over">Simulation · Figure 16</div><h4>Circuit RC série, résolu pas à pas</h4><p>Règle \(R\), \(C\), \(U\) et \(f\). Le calcul complet s’affiche (comme dans l’exemple du cours), avec le diagramme de Fresnel : \(\underline{U}_R\) et \(\underline{U}_C\) sont à angle droit, et leur somme fait \(\underline{U}\).</p></div></div>
+    <div class="sim-body" data-sim="rc"></div>
+  </div>
+  <div class="call warn"><div class="lbl">Attention</div>Dans l’exemple du cours (\(R=1~\mathrm{k\Omega}\), \(C=100~\mathrm{nF}\), \(U=5~\mathrm{V}\), \(f=1~\mathrm{kHz}\)), \(U_R+U_C\approx 6{,}89~\mathrm{V}\neq U=5~\mathrm{V}\) ! Les tensions \(u_R\) et \(u_C\) sont en quadrature : c’est la somme des <b>complexes</b> qui vaut \(\underline{U}\), et on vérifie que \(\sqrt{U_R^2+U_C^2}\approx\sqrt{2{,}66^2+4{,}23^2}\approx 5{,}0~\mathrm{V}\).</div>
+</section>
+
+<!-- ============================ XI ============================ -->
+<section class="ch wrap" id="ch11" data-n="XI" data-title="Puissance en régime sinusoïdal" data-kw="puissance active facteur de puissance apparente VA dBm decibel milliwatt wifi lora bilan de liaison">
+  <div class="ch-head"><div class="eyebrow"><span class="roman">XI</span> Partie B · Le régime sinusoïdal</div>
+  <h2 class="ch-title">Puissance en régime sinusoïdal</h2></div>
+  <div class="key"><div class="lbl">L’idée clé</div><p>Seule la puissance active \(P=UI\cos\varphi\) chauffe et se paie. Pour les toutes petites puissances de la radio, on parle en <b>dBm</b> : on additionne au lieu de multiplier.</p></div>
+
+  <h3 class="sub"><span class="k">1</span>Puissance active</h3>
+  <p>La puissance reçue à chaque instant par un dipôle est \(p(t)=u(t)\,i(t)\). Ce qui compte en pratique (échauffement, énergie consommée, facture) est sa valeur moyenne, appelée <b>puissance active</b>.</p>
+  <div class="box prop">
+    <div class="box-h"><span class="tag">Propriété 19</span><h4>Puissance active</h4></div>
+    <p>Un dipôle soumis à la tension efficace \(U\), parcouru par le courant efficace \(I\), avec un déphasage \(\varphi\) de \(u\) par rapport à \(i\), reçoit la puissance active</p>
+    \[\boxed{P=U\,I\cos\varphi}\qquad P\text{ en watts (W).}\]
+    <p>\(\cos\varphi\) est le <b>facteur de puissance</b> du dipôle.</p>
+    <ul class="clean"><li>Résistance (\(\varphi=0\)) : \(P=UI=RI^2=\frac{U^2}{R}\).</li><li>Bobine idéale ou condensateur (\(\varphi=\pm\pi/2\)) : \(P=0\). Ils stockent de l’énergie puis la restituent à chaque période, sans en consommer.</li></ul>
+  </div>
+  <div class="call ex"><div class="lbl">Exemple</div>Un radiateur de 2000 W sur le secteur (230 V) est résistif : \(I=\frac{P}{U}=\frac{2000}{230}\approx 8{,}7~\mathrm{A}\). Un moteur alimenté sous 230 V, parcouru par 5 A, de facteur de puissance 0,8, reçoit \(P=230\times 5\times 0{,}8=920~\mathrm{W}\) (et non 1150 W).</div>
+  <div class="call note"><div class="lbl">Remarque</div>Le produit \(S=UI\) s’appelle la <b>puissance apparente</b> ; elle s’exprime en voltampères (VA). C’est elle qui fixe le dimensionnement des câbles et des onduleurs, d’où les indications en VA sur les alimentations sans interruption des baies informatiques.</div>
+
+  <h3 class="sub" id="ch11-dbm"><span class="k">2</span>Niveau de puissance en dBm</h3>
+  <p>En transmission (Wi-Fi, LoRa, fibre optique), les puissances vont de quelques watts à l’émission à quelques femtowatts (\(10^{-15}~\mathrm{W}\)) à la réception. Pour manipuler des nombres raisonnables, on utilise une <b>échelle logarithmique</b>.</p>
+  <div class="box def">
+    <div class="box-h"><span class="tag">Définition 19</span><h4>Niveau de puissance en dBm</h4></div>
+    <p>Le <b>niveau de puissance</b> d’une puissance \(P\), exprimé en décibels-milliwatts (dBm), est</p>
+    \[\boxed{P_{\text{dBm}}=10\log\left(\frac{P}{1~\mathrm{mW}}\right)}\qquad\text{et réciproquement}\qquad\boxed{P=1~\mathrm{mW}\times 10^{P_{\text{dBm}}/10}}\]
+  </div>
+  <div class="tbl"><table>
+    <tr><th class="l">\(P\)</th><td>1 pW</td><td>1 µW</td><td>1 mW</td><td>2 mW</td><td>10 mW</td><td>25 mW</td><td>100 mW</td><td>1 W</td></tr>
+    <tr><th class="l">\(P_{\text{dBm}}\)</th><td>−90</td><td>−30</td><td><b>0</b></td><td>+3</td><td>+10</td><td>+14</td><td>+20</td><td>+30</td></tr>
+    <caption><b>Table 4</b> – Correspondances à connaître : multiplier la puissance par 2 ajoute 3 dB, la multiplier par 10 ajoute 10 dB.</caption>
+  </table></div>
+  <div class="call tip"><div class="lbl">Astuce</div>Deux règles suffisent pour tout faire de tête : <b>×2 → +3 dB</b> et <b>×10 → +10 dB</b> (donc ÷2 → −3 dB et ÷10 → −10 dB). Par exemple, 25 mW = 100 mW ÷ 2 ÷ 2, donc 20 − 3 − 3 = 14 dBm. Et 0 dBm = 1 mW, c’est la référence.</div>
+  <div class="sim">
+    <div class="sim-h"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20v-8"/><path d="M8.5 8.5a5 5 0 0 1 7 0M5.5 5.5a9.5 9.5 0 0 1 13 0"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span><div><div class="over">Outil</div><h4>Convertisseur mW ↔ dBm et bilan de liaison</h4><p>Convertis dans les deux sens, puis construis une liaison radio : émetteur, câble, antennes, propagation. Les dB s’<b>additionnent</b>, et tu vois si le récepteur capte encore.</p></div></div>
+    <div class="sim-body" data-sim="dbm"></div>
+  </div>
+  <div class="call ex"><div class="lbl">Exemple</div>Un point d’accès Wi-Fi émet 100 mW, soit \(10\log(100)=20~\mathrm{dBm}\). Un module LoRa a une sensibilité de −137 dBm : il détecte une puissance de \(10^{-13{,}7}\approx 2\times 10^{-14}~\mathrm{mW}\), soit \(2\times 10^{-17}~\mathrm{W}\).</div>
+  <div class="call note"><div class="lbl">Remarque</div>Les gains et les pertes en dB s’<b>ajoutent</b> aux niveaux en dBm : un émetteur de 20 dBm suivi d’un câble qui perd 3 dB délivre 17 dBm à l’antenne. Cette propriété sera exploitée pour les bilans de liaison (2<sup>e</sup> année) et pour les gains des filtres (chapitre suivant).</div>
+</section>
+
+<section class="wrap quiz-sec" id="quizB" data-n="✓" data-title="Quiz · Partie B">
+  <div class="quiz" data-quiz="B"></div>
+</section>
+</div>

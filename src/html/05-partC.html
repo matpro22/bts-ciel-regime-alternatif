@@ -1,0 +1,229 @@
+<!-- ===================================================================
+     PARTIE C — REPRÉSENTATIONS TEMPORELLE ET FRÉQUENTIELLE
+     =================================================================== -->
+<div data-part="C" class="pC">
+<section class="part wrap" id="partC">
+  <span class="letter" aria-hidden="true">C</span>
+  <div class="over">Partie C</div>
+  <h2>Représentations temporelle et fréquentielle</h2>
+  <p class="lead">Un même signal peut se regarder de deux façons : <b>dans le temps</b> (l’oscilloscope) ou <b>en fréquence</b> (le spectre). Cette partie se travaille surtout en TP : générateur, FFT, analyseur de spectre, décibels et bruit.</p>
+  <div class="chips">
+    <a class="chip" href="#ch12"><b>XII</b> Représentation temporelle</a>
+    <a class="chip" href="#ch13"><b>XIII</b> Représentation fréquentielle</a>
+    <a class="chip" href="#ch14"><b>XIV</b> Bruit et RSB</a>
+    <a class="chip" href="#quizC"><b>✓</b> Quiz</a>
+  </div>
+</section>
+
+<!-- ============================ XII ============================ -->
+<section class="ch wrap" id="ch12" data-n="XII" data-title="Représentation temporelle" data-kw="periodique aleatoire transitoire rapport cyclique MLI PWM carre triangle GBF generateur offset high Z 50 ohm constante de temps RLC">
+  <div class="ch-head"><div class="eyebrow"><span class="roman">XII</span> Partie C · Temps et fréquence</div>
+  <h2 class="ch-title">Représentation temporelle d’un signal</h2></div>
+  <div class="key"><div class="lbl">L’idée clé</div><p>Avant de mesurer, identifie le <b>type</b> de signal : périodique, non périodique ou aléatoire. Les définitions de \(T\), \(f\), \(\langle u\rangle\) et \(U\) restent les mêmes, seules les formules « raccourcies » changent.</p></div>
+
+  <h3 class="sub"><span class="k">1</span>Types de signaux</h3>
+  <p>Un signal électrique est une grandeur (le plus souvent une tension) qui varie au cours du temps et qui porte une information. Sa représentation en fonction du temps s’appelle un <b>chronogramme</b>.</p>
+  <div class="box def">
+    <div class="box-h"><span class="tag">Définition 20</span><h4>Signal périodique</h4></div>
+    <p>Un signal \(u(t)\) est <b>périodique</b> s’il se reproduit identique à lui-même à intervalles de temps réguliers. La plus petite durée de répétition est la <b>période</b> \(T\), en secondes (s) :</p>
+    \[u(t+T)=u(t)\quad\text{pour tout instant }t.\]
+    <p>Un signal qui ne se répète pas est <b>non périodique</b> ; un signal dont on ne peut pas prévoir la valeur (bruit) est dit <b>aléatoire</b>.</p>
+  </div>
+  <figure class="fig"><canvas data-fig="types" style="aspect-ratio:4.2"></canvas>
+    <figcaption><b>Figure 17</b> – Quatre types de signaux : périodique sinusoïdal, périodique rectangulaire, non périodique (transitoire), aléatoire (bruit).</figcaption></figure>
+
+  <h3 class="sub"><span class="k">2</span>Caractéristiques d’un signal périodique quelconque</h3>
+  <p>Les grandeurs définies pour la sinusoïde (partie B) s’appliquent à <b>tout signal périodique</b> : période \(T\), fréquence \(f=1/T\), valeurs maximale et minimale, valeur crête à crête \(U_{cc}=u_{\max}-u_{\min}\), valeur moyenne \(\langle u\rangle\) et valeur efficace \(U=\sqrt{\langle u^2\rangle}\). Seules les formules « raccourcies » (\(U=\hat{U}/\sqrt{2}\) par exemple) changent avec la forme du signal.</p>
+  <div class="box def">
+    <div class="box-h"><span class="tag">Définition 21</span><h4>Signal rectangulaire et rapport cyclique</h4></div>
+    <p>Un signal <b>rectangulaire</b> vaut \(U_H\) pendant une durée \(t_H\), puis \(U_B\) pendant le reste de la période. Son <b>rapport cyclique</b> est</p>
+    \[\alpha=\frac{t_H}{T}\qquad(0\leq\alpha\leq 1,\ \text{souvent donné en }\%).\]
+    <p>Pour un signal rectangulaire entre 0 et \(E\) (signal MLI d’un microcontrôleur, par exemple) : \(\langle u\rangle=\alpha E\) et \(U=\sqrt{\alpha}\,E\).</p>
+  </div>
+  <div class="tbl"><table>
+    <tr><th class="l">Signal (amplitude \(E\))</th><th>Allure</th><th>Valeur moyenne</th><th>Valeur efficace</th></tr>
+    <tr><td class="l">Sinusoïdal</td><td><canvas data-fig="mini-sin" style="width:110px;height:34px"></canvas></td><td>0</td><td>\(E/\sqrt{2}\approx 0{,}707\,E\)</td></tr>
+    <tr><td class="l">Carré alternatif (\(\pm E\))</td><td><canvas data-fig="mini-sq" style="width:110px;height:34px"></canvas></td><td>0</td><td>\(E\)</td></tr>
+    <tr><td class="l">Triangulaire alternatif (\(\pm E\))</td><td><canvas data-fig="mini-tri" style="width:110px;height:34px"></canvas></td><td>0</td><td>\(E/\sqrt{3}\approx 0{,}577\,E\)</td></tr>
+    <tr><td class="l">Rectangulaire 0 / \(E\), rapport cyclique \(\alpha\)</td><td><canvas data-fig="mini-rect" style="width:110px;height:34px"></canvas></td><td>\(\alpha E\)</td><td>\(\sqrt{\alpha}\,E\)</td></tr>
+    <caption><b>Table 5</b> – Valeurs moyenne et efficace des signaux usuels. Vérifie-les dans la simulation « Aires, moyenne et efficace » du chapitre VIII.</caption>
+  </table></div>
+  <div class="call why"><div class="lbl">À quoi ça sert ?</div>La <b>MLI</b> (PWM) d’un microcontrôleur fait varier la luminosité d’une LED ou la vitesse d’un moteur : avec \(E=5~\mathrm{V}\) et \(\alpha=40\,\%\), la charge « voit » en moyenne \(\langle u\rangle=0{,}4\times 5=2~\mathrm{V}\).</div>
+
+  <h3 class="sub"><span class="k">3</span>Signaux non périodiques : les régimes transitoires</h3>
+  <p>Quand on ferme un interrupteur ou qu’on change brusquement une tension, un circuit passe par un <b>régime transitoire</b> avant d’atteindre un nouvel état. Le signal correspondant n’est pas périodique.</p>
+  <div class="call ex"><div class="lbl">Exemple</div>
+    <p><b>Décharge d’un condensateur.</b> Un condensateur chargé sous la tension \(E\) se décharge dans une résistance \(R\) : \(u_C(t)=E\,e^{-t/\tau}\) avec \(\tau=RC\), la <b>constante de temps</b> (en s). Au bout de \(\tau\), il reste 37 % de la tension initiale ; au bout de \(5\tau\), moins de 1 % : on considère le condensateur déchargé.</p>
+    <p><b>Oscillations d’un circuit RLC.</b> Si le condensateur se décharge à travers une bobine, l’énergie passe alternativement du condensateur à la bobine : la tension oscille avec une amplitude qui décroît (oscillations <b>amorties</b>). La <b>pseudo-période</b> est proche de \(T_0=2\pi\sqrt{LC}\), soit une fréquence \(f_0=\frac{1}{2\pi\sqrt{LC}}\). C’est le principe des oscillateurs LC (détecteurs à boucle magnétique, émetteurs radio) ; un amplificateur compense alors les pertes pour obtenir une sinusoïde entretenue.</p>
+  </div>
+  <div class="sim">
+    <div class="sim-h"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 4c2 10 6 14 18 15"/></svg></span><div><div class="over">Simulation · Figure 18</div><h4>Deux régimes transitoires</h4><p>Change \(R\) et \(C\) pour la décharge (repère \(\tau\) et 37 %), puis \(L\), \(C\) et l’amortissement pour le circuit RLC (repère \(T_0\)).</p></div></div>
+    <div class="sim-body" data-sim="transient"></div>
+  </div>
+
+  <h3 class="sub"><span class="k">4</span>Régler un générateur de signaux</h3>
+  <div class="box meth">
+    <div class="box-h"><span class="tag">Méthode 5</span><h4>Produire un signal selon un cahier des charges</h4></div>
+    <p>Un générateur basse fréquence (GBF) ou de fonctions arbitraires se règle avec :</p>
+    <ol class="clean">
+      <li>la <b>forme</b> du signal (<code>Sine</code>, <code>Square</code>, <code>Ramp</code>, <code>Pulse</code>, <code>Noise</code>…) ;</li>
+      <li>la <b>fréquence</b> (<code>Freq</code>) ou la période ;</li>
+      <li>l’<b>amplitude</b>, presque toujours affichée en valeur crête à crête (<code>Ampl</code> en \(V_{pp}\)), parfois en efficace (\(V_{rms}\)) ;</li>
+      <li>la composante continue (<code>Offset</code>) ;</li>
+      <li>pour un signal rectangulaire, le rapport cyclique (<code>Duty</code>).</li>
+    </ol>
+    <p><b>Exemple</b> : pour obtenir \(u(t)=2{,}5+2\sin(2\pi\times 1000\,t)\) (en V), régler <code>Sine</code>, <code>Freq</code> = 1 kHz, <code>Ampl</code> = 4 \(V_{pp}\), <code>Offset</code> = 2,5 V, puis <b>toujours vérifier à l’oscilloscope</b>.</p>
+  </div>
+  <div class="call warn"><div class="lbl">Attention</div>Beaucoup de générateurs supposent par défaut qu’ils débitent dans une charge de 50 Ω. Branchés sur un oscilloscope (impédance d’entrée 1 MΩ), ils délivrent alors le <b>double</b> de la tension affichée. Règle la sortie en mode <code>High Z</code> pour que l’affichage soit juste. Teste-le dans l’oscilloscope virtuel (chapitre VII) : il propose un <a href="#scopeSim">défi « Règle le GBF »</a>.</div>
+</section>
+
+<!-- ============================ XIII ============================ -->
+<section class="ch wrap" id="ch13" data-n="XIII" data-title="Représentation fréquentielle" data-kw="spectre raie fourier fondamental harmonique timbre encombrement spectral bande passante dBV dBuV FFT analyseur de spectre">
+  <div class="ch-head"><div class="eyebrow"><span class="roman">XIII</span> Partie C · Temps et fréquence</div>
+  <h2 class="ch-title">Représentation fréquentielle d’un signal</h2></div>
+  <div class="key"><div class="lbl">L’idée clé</div><p>Le spectre, c’est la « recette » du signal : quelles sinusoïdes il contient, et en quelle quantité. Une sinusoïde donne <b>une seule raie</b>. Un signal périodique donne des raies régulièrement espacées.</p></div>
+
+  <h3 class="sub"><span class="k">1</span>Une sinusoïde, une raie</h3>
+  <p>Le chronogramme est la représentation <b>temporelle</b> d’un signal. On peut aussi le décrire par les fréquences qu’il contient : c’est sa représentation <b>fréquentielle</b>, ou <b>spectre</b>.</p>
+  <div class="box def">
+    <div class="box-h"><span class="tag">Définition 22</span><h4>Spectre d’amplitude</h4></div>
+    <p>Le <b>spectre d’amplitude</b> d’un signal est le graphique qui donne, en fonction de la fréquence \(f\), l’amplitude de chacune des sinusoïdes qui le composent. Chaque sinusoïde est représentée par un trait vertical, une <b>raie</b>, placé à sa fréquence et de hauteur égale à son amplitude.</p>
+  </div>
+  <div class="box prop">
+    <div class="box-h"><span class="tag">Propriété 20</span><h4>Spectre d’une tension sinusoïdale</h4></div>
+    <p>Une tension sinusoïdale \(u(t)=\hat{U}\cos(2\pi f_0t+\varphi)\) a un spectre réduit à <b>une seule raie</b>, à la fréquence \(f_0\), de hauteur \(\hat{U}\). La phase \(\varphi\) n’apparaît pas sur le spectre d’amplitude.</p>
+    <p>Une composante continue \(U_0\) est une « sinusoïde de fréquence nulle » : elle donne une raie à \(f=0\), de hauteur \(U_0\).</p>
+  </div>
+  <figure class="fig two">
+    <canvas data-fig="f19t" style="aspect-ratio:1.35"></canvas>
+    <canvas data-fig="f19f" style="aspect-ratio:1.35"></canvas>
+    <figcaption><b>Figure 19</b> – Deux représentations de la même tension \(u(t)=1{,}5+2\cos(2\pi\times 500\,t)\) (en V) : son chronogramme (à gauche) et son spectre (à droite).</figcaption>
+  </figure>
+  <div class="box meth">
+    <div class="box-h"><span class="tag">Méthode 6</span><h4>Passer du chronogramme au spectre</h4></div>
+    <ol class="clean">
+      <li>Lire la valeur moyenne \(U_0\) : elle donne la raie à \(f=0\) (raie absente si \(U_0=0\)).</li>
+      <li>Lire la période \(T\) et calculer \(f_0=1/T\) : c’est la position de la raie alternative.</li>
+      <li>Lire l’amplitude \(\hat{U}\) (demi-valeur crête à crête) : c’est la hauteur de cette raie.</li>
+    </ol>
+    <p>Sur la figure 19 : \(U_0=1{,}5~\mathrm{V}\), \(T=2~\mathrm{ms}\) donc \(f_0=500~\mathrm{Hz}\), et \(U_{cc}=4~\mathrm{V}\) donc \(\hat{U}=2~\mathrm{V}\).</p>
+  </div>
+
+  <h3 class="sub"><span class="k">2</span>Somme de sinusoïdes et signaux périodiques</h3>
+  <p>Le spectre devient vraiment utile quand le signal contient plusieurs fréquences : chaque sinusoïde ajoute sa raie. Le chronogramme d’une somme de sinusoïdes est souvent difficile à interpréter, alors que son spectre se lit immédiatement.</p>
+  <div class="box prop">
+    <div class="box-h"><span class="tag">Propriété 21</span><h4>Décomposition d’un signal périodique (Fourier)</h4></div>
+    <p>Tout signal périodique de fréquence \(f_0\) peut se décomposer en une somme :</p>
+    <ul class="clean"><li>d’une <b>composante continue</b> (sa valeur moyenne) : raie à \(f=0\) ;</li><li>d’une sinusoïde de fréquence \(f_0\), appelée <b>fondamental</b> ;</li><li>de sinusoïdes de fréquences \(2f_0\), \(3f_0\), \(4f_0\)… appelées <b>harmoniques</b> de rang 2, 3, 4…</li></ul>
+    <p>Le spectre d’un signal périodique est donc un <b>spectre de raies</b> régulièrement espacées de \(f_0\). Une sinusoïde pure est le seul signal périodique qui n’a pas d’harmoniques.</p>
+  </div>
+  <div class="sim">
+    <div class="sim-h"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 20V6M9 20v-8M14 20v-5M19 20v-3"/></svg></span><div><div class="over">Simulation · Figures 20, 21 et 23</div><h4>Construis un signal avec ses harmoniques</h4><p>Ajoute les harmoniques une par une et regarde le créneau (ou le triangle) se former. Passe l’échelle en <b>dBV</b> pour voir les petites raies. Puis <b>écoute</b> : le timbre change à chaque harmonique ajoutée.</p></div></div>
+    <div class="sim-body" data-sim="fourier"></div>
+  </div>
+  <div class="call note"><div class="lbl">Remarque</div>À retenir : <b>plus un signal varie brusquement, plus son spectre contient de hautes fréquences.</b> Le créneau, avec ses fronts verticaux, a besoin de beaucoup d’harmoniques ; le triangle, plus doux, en a besoin de beaucoup moins.</div>
+
+  <h3 class="sub"><span class="k">3</span>Spectres des signaux usuels</h3>
+  <div class="box prop">
+    <div class="box-h"><span class="tag">Propriété 22</span><h4>Décomposition des signaux carré et triangulaire</h4></div>
+    <p>Pour un signal de fréquence \(f_0\) alternant entre \(-E\) et \(+E\) :</p>
+    <ul class="clean"><li><b>carré</b> : harmoniques de rangs <b>impairs</b> seulement, d’amplitudes \(\hat{U}_n=\frac{4E}{n\pi}\) (décroissance en \(1/n\)) ;</li><li><b>triangulaire</b> : harmoniques de rangs <b>impairs</b> seulement, d’amplitudes \(\hat{U}_n=\frac{8E}{\pi^2n^2}\) (décroissance en \(1/n^2\), beaucoup plus rapide).</li></ul>
+    <p>Ces formules ne sont pas à retenir. Il faut savoir <b>lire</b> un spectre : position du fondamental, rang \(n=f_n/f_0\) de chaque harmonique, hauteur de chaque raie.</p>
+  </div>
+  <div class="tbl"><table>
+    <tr><th class="l">Rang \(n\)</th><th>1 (fondamental)</th><th>2</th><th>3</th><th>5</th><th>7</th><th>9</th></tr>
+    <tr><td class="l">Carré ±1 V : \(\hat{U}_n\) (V)</td><td>1,27</td><td>0</td><td>0,42</td><td>0,25</td><td>0,18</td><td>0,14</td></tr>
+    <tr><td class="l">Triangle ±1 V : \(\hat{U}_n\) (V)</td><td>0,81</td><td>0</td><td>0,090</td><td>0,032</td><td>0,017</td><td>0,010</td></tr>
+    <caption><b>Table 6</b> – Amplitudes des premières raies. Le triangle, qui varie moins brutalement que le carré, a des harmoniques bien plus faibles.</caption>
+  </table></div>
+
+  <h3 class="sub"><span class="k">4</span>Son musical et timbre</h3>
+  <p>Un son musical est une vibration de l’air, convertie en tension par un micro. Quand un instrument joue une note, le signal est (presque) périodique.</p>
+  <div class="box prop">
+    <div class="box-h"><span class="tag">Propriété 23</span><h4>Hauteur et timbre</h4></div>
+    <ul class="clean"><li>La <b>hauteur</b> de la note (grave ou aiguë) est fixée par la fréquence du <b>fondamental</b> : le la<sub>3</sub> du diapason est à 440 Hz, la même note une octave au-dessus à 880 Hz.</li><li>Le <b>timbre</b> (ce qui distingue une flûte d’une guitare jouant la même note) dépend des <b>harmoniques</b> présents et de leurs amplitudes relatives.</li></ul>
+  </div>
+  <figure class="fig"><canvas data-fig="timbre" style="aspect-ratio:3.4"></canvas>
+    <figcaption><b>Figure 21</b> – Spectres (schématiques) d’un la<sub>3</sub> joué par trois sources : même fondamental à 440 Hz, harmoniques différents, donc timbres différents. Écoute-les avec les préréglages « Diapason », « Flûte » et « Guitare » de la simulation ci-dessus.</figcaption></figure>
+
+  <h3 class="sub"><span class="k">5</span>Spectre d’un signal quelconque : encombrement spectral</h3>
+  <div class="box def">
+    <div class="box-h"><span class="tag">Définition 23</span><h4>Spectre continu et encombrement spectral</h4></div>
+    <p>Un signal non périodique (la voix, une trame de données, un signal radio modulé) a un <b>spectre continu</b> : il contient toutes les fréquences d’une bande, et non des raies isolées. L’<b>encombrement spectral</b> (ou bande occupée, <i>bandwidth</i>) est la largeur \(B=f_{\max}-f_{\min}\) de la bande de fréquences où le spectre est significatif.</p>
+  </div>
+  <figure class="fig"><canvas data-fig="bandwidth" style="aspect-ratio:3"></canvas>
+    <figcaption><b>Figure 22</b> – Spectre continu d’un signal radio : fréquence centrale \(f_C\) et encombrement \(B\).</figcaption></figure>
+  <div class="call ex"><div class="lbl">Exemple</div>La voix téléphonique occupe la bande 300 Hz – 3400 Hz : \(B=3{,}1~\mathrm{kHz}\). Un signal LoRa centré sur \(f_C=868{,}1~\mathrm{MHz}\) occupe \(B=125~\mathrm{kHz}\). L’encombrement fixe la <b>bande passante</b> minimale du câble ou du canal qui doit transmettre le signal.</div>
+
+  <h3 class="sub" id="ch13-db"><span class="k">6</span>Échelle en décibels sur un spectre : dBV, dBµV, dBm</h3>
+  <p>Sur un spectre en échelle linéaire, les raies faibles (harmoniques de rang élevé, bruit, parasites) sont écrasées par les raies fortes. Une échelle logarithmique en décibels permet de lire sur le même écran des raies d’amplitudes très différentes.</p>
+  <div class="box def">
+    <div class="box-h"><span class="tag">Définition 24</span><h4>Niveaux de tension</h4></div>
+    <p>Pour une raie de valeur efficace \(U\) :</p>
+    \[\boxed{U_{\text{dBV}}=20\log\left(\frac{U}{1~\mathrm{V}}\right)}\qquad U_{\text{dBµV}}=20\log\left(\frac{U}{1~\mathrm{µV}}\right)=U_{\text{dBV}}+120\]
+    <p>et réciproquement \(U=1~\mathrm{V}\times 10^{U_{\text{dBV}}/20}\). Pour une puissance, on utilise le dBm (chapitre XI) : \(P_{\text{dBm}}=10\log(P/1~\mathrm{mW})\).</p>
+  </div>
+  <div class="call note"><div class="lbl">Remarque</div>On met un facteur <b>20 pour les tensions</b> et <b>10 pour les puissances</b> car la puissance est proportionnelle au carré de la tension : diviser une tension par 10 diminue son niveau de 20 dB, comme une puissance divisée par 100. Sur une charge de 50 Ω, 0 dBm correspond à \(U=\sqrt{10^{-3}\times 50}\approx 0{,}224~\mathrm{V}\), soit −13 dBV.</div>
+  <div class="call tip"><div class="lbl">Astuce</div>Pour les tensions : <b>×10 → +20 dB</b> et <b>×2 → +6 dB</b>. Pour passer de dBV à dBµV, ajoute <b>120</b> (car 1 V = 10<sup>6</sup> µV, et \(20\times 6=120\)).</div>
+  <div class="sim">
+    <div class="sim-h"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg></span><div><div class="over">Outil</div><h4>Convertisseur V ↔ dBV ↔ dBµV</h4><p>Saisis une valeur efficace ou un niveau. Les autres unités se calculent, avec la formule utilisée.</p></div></div>
+    <div class="sim-body" data-sim="dbv"></div>
+  </div>
+  <div class="call ex"><div class="lbl">Exemple</div>Sur la figure 23 (simulation « Construis un signal », forme triangle, échelle dBV), l’harmonique 5 est à −32,8 dBV : \(U_5=10^{-32{,}8/20}\approx 0{,}023~\mathrm{V}\) efficace, soit une amplitude \(\hat{U}_5=U_5\sqrt{2}\approx 0{,}032~\mathrm{V}\) (on retrouve la valeur du tableau). L’écart entre le fondamental et l’harmonique 5 est de \(-4{,}8-(-32{,}8)=28~\mathrm{dB}\) : le rapport des tensions vaut \(10^{28/20}\approx 25\).</div>
+
+  <h3 class="sub"><span class="k">7</span>Visualiser un spectre : la fonction FFT de l’oscilloscope</h3>
+  <p>Les oscilloscopes numériques calculent le spectre de la tension acquise par un algorithme appelé <b>FFT</b> (<i>Fast Fourier Transform</i>, transformée de Fourier rapide). Pour des mesures plus fines, on utilise un <b>analyseur de spectre</b>.</p>
+  <div class="box meth">
+    <div class="box-h"><span class="tag">Méthode 7</span><h4>Afficher le spectre d’une tension à l’oscilloscope</h4></div>
+    <ol class="clean">
+      <li>Visualiser d’abord correctement le signal en mode temporel (mode DC, calibre adapté, sans saturation).</li>
+      <li>Activer la fonction <code>MATH</code> → <code>FFT</code> et choisir la voie source.</li>
+      <li>Régler la base de temps pour afficher <b>un grand nombre de périodes</b> (au moins une dizaine) : plus la durée d’acquisition est longue, plus les raies sont fines.</li>
+      <li>Régler la plage de fréquence affichée (<i>span</i>) et la fréquence centrale pour voir les raies utiles, puis les mesurer avec les curseurs.</li>
+    </ol>
+    <p>Essaie avec l’oscilloscope virtuel du <a href="#scopeSim">chapitre VII</a> : préréglage « Figure 19 / FFT », puis active <b>FFT</b> (figure 24).</p>
+  </div>
+  <div class="call note"><div class="lbl">Remarque</div>Par défaut, beaucoup d’oscilloscopes affichent la FFT en <b>décibels</b> (dBV) plutôt qu’en volts, et donnent la valeur efficace de chaque raie plutôt que son amplitude. Vérifie toujours l’unité de l’échelle verticale avant de lire une raie, puis convertis (paragraphe précédent).</div>
+  <div class="box meth">
+    <div class="box-h"><span class="tag">Méthode 8</span><h4>Utiliser un analyseur de spectre</h4></div>
+    <p>L’analyseur de spectre affiche directement le spectre, avec une bien meilleure sensibilité que la FFT d’un oscilloscope (jusqu’à −150 dBm) et jusqu’à plusieurs GHz.</p>
+    <ol class="clean">
+      <li>Vérifier le niveau maximal admissible sur l’entrée (souvent 20 dBm, et <b>aucune composante continue</b>) ; ajouter un atténuateur si besoin.</li>
+      <li>Régler la fréquence centrale (<code>Center</code>) et la plage (<code>Span</code>), ou les fréquences de début et de fin (<code>Start</code>, <code>Stop</code>).</li>
+      <li>Régler le niveau de référence (<code>Ref Level</code>, haut de l’écran) et l’échelle (en général 10 dB/div).</li>
+      <li>Mesurer les raies avec les marqueurs (<code>Marker</code>, <code>Peak Search</code>) ; le niveau est donné en dBm (sur 50 Ω).</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================ XIV ============================ -->
+<section class="ch wrap" id="ch14" data-n="XIV" data-title="Bruit et rapport signal sur bruit" data-kw="bruit plancher de bruit RSB SNR signal to noise ratio valider equipement blindage">
+  <div class="ch-head"><div class="eyebrow"><span class="roman">XIV</span> Partie C · Temps et fréquence</div>
+  <h2 class="ch-title">Le bruit et le rapport signal sur bruit</h2></div>
+  <div class="key"><div class="lbl">L’idée clé</div><p>Le RSB dit de combien le signal « dépasse » le bruit. En dB, c’est une simple soustraction : niveau du signal moins niveau du bruit.</p></div>
+  <div class="box def">
+    <div class="box-h"><span class="tag">Définition 25</span><h4>Bruit</h4></div>
+    <p>Le <b>bruit</b> est un signal aléatoire indésirable qui se superpose au signal utile : agitation thermique des électrons dans les composants, parasites captés par les câbles, rayonnement des alimentations à découpage… Sur un spectre, il forme un <b>plancher de bruit</b>, à peu près plat sur une large bande de fréquences (on parle de <b>bruit blanc</b>).</p>
+  </div>
+  <div class="box def">
+    <div class="box-h"><span class="tag">Définition 26</span><h4>Rapport signal sur bruit</h4></div>
+    <p>Le <b>rapport signal sur bruit</b> (RSB, en anglais SNR, <i>Signal to Noise Ratio</i>) compare la puissance du signal utile \(P_S\) à celle du bruit \(P_B\) :</p>
+    \[\boxed{\text{RSB}=\frac{P_S}{P_B}}\qquad\boxed{\text{RSB}_{\text{dB}}=10\log\left(\frac{P_S}{P_B}\right)=20\log\left(\frac{U_S}{U_B}\right)}\]
+    <p>où \(U_S\) et \(U_B\) sont les valeurs efficaces du signal et du bruit. Si les niveaux sont donnés en dBm ou en dBV : \(\text{RSB}_{\text{dB}}=P_{S,\text{dBm}}-P_{B,\text{dBm}}\).</p>
+  </div>
+  <div class="sim">
+    <div class="sim-h"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18l2-2 2 2 2-2 2 2 2-13 2 13 2-2 2 2 2-2 2 2"/></svg></span><div><div class="over">Simulation · Figure 25</div><h4>Lis le RSB sur un analyseur de spectre</h4><p>Règle le niveau du signal et du plancher de bruit, choisis l’exigence du cahier des charges : l’équipement est-il validé ? Le calculateur en dessous traite le cas des tensions efficaces.</p></div></div>
+    <div class="sim-body" data-sim="rsb"></div>
+  </div>
+  <div class="box meth">
+    <div class="box-h"><span class="tag">Méthode 9</span><h4>Valider un équipement avec le RSB</h4></div>
+    <p>Le cahier des charges impose un RSB minimal (par exemple 20 dB pour une liaison radio numérique simple, 40 dB pour un enregistrement audio correct). On calcule ou on mesure le RSB, puis on conclut : l’équipement est validé si \(\text{RSB}\geq\text{RSB}_{\min}\).</p>
+    <p><b>Exemple</b> : un capteur délivre \(U_S=50~\mathrm{mV}\) efficace avec un bruit de \(U_B=2~\mathrm{mV}\) efficace. \(\text{RSB}=20\log(50/2)\approx 28~\mathrm{dB}\) : le capteur <b>ne convient pas</b> si le cahier des charges impose 30 dB.</p>
+  </div>
+  <div class="call note"><div class="lbl">Remarque</div>Pour améliorer le RSB, on peut <b>augmenter le signal</b> (amplifier au plus près du capteur), <b>réduire le bruit capté</b> (câbles blindés, paires torsadées, éloigner les sources de parasites) ou <b>filtrer</b> : un filtre qui ne garde que la bande utile élimine tout le bruit situé en dehors. On retrouve le chapitre suivant !</div>
+</section>
+
+<section class="wrap quiz-sec" id="quizC" data-n="✓" data-title="Quiz · Partie C">
+  <div class="quiz" data-quiz="C"></div>
+</section>
+</div>

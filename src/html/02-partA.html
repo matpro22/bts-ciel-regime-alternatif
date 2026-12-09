@@ -1,0 +1,253 @@
+<!-- ===================================================================
+     PARTIE A — RAPPELS MATHÉMATIQUES
+     =================================================================== -->
+<div data-part="A" class="pA">
+<section class="part wrap" id="partA">
+  <span class="letter" aria-hidden="true">A</span>
+  <div class="over">Partie A</div>
+  <h2>Rappels mathématiques</h2>
+  <p class="lead">Quatre outils, et tout le reste du chapitre devient simple : le cosinus et le sinus, les vecteurs, les nombres complexes et la dérivée. Pas de panique, on va du plus concret au plus abstrait, avec des schémas que tu peux manipuler.</p>
+  <div class="chips">
+    <a class="chip" href="#ch1"><b>I</b> Cosinus et sinus</a>
+    <a class="chip" href="#ch2"><b>II</b> Les vecteurs</a>
+    <a class="chip" href="#ch3"><b>III</b> Les nombres complexes</a>
+    <a class="chip" href="#ch4"><b>IV</b> La dérivée</a>
+    <a class="chip" href="#quizA"><b>✓</b> Quiz</a>
+  </div>
+</section>
+
+<!-- ============================ I ============================ -->
+<section class="ch wrap" id="ch1" data-n="I" data-title="Cosinus et sinus" data-kw="radian cercle trigonometrique degres valeurs remarquables battements">
+  <div class="ch-head"><div class="eyebrow"><span class="roman">I</span> Partie A · Rappels mathématiques</div>
+  <h2 class="ch-title">Cosinus et sinus</h2></div>
+  <div class="key"><div class="lbl">L’idée clé</div><p>Une sinusoïde, c’est l’« ombre » d’un point qui tourne en rond à vitesse constante. Comprendre le cercle trigonométrique, c’est comprendre toutes les tensions alternatives.</p></div>
+
+  <h3 class="sub"><span class="k">1</span>Mesurer un angle en radians</h3>
+  <p>Les fonctions sinusoïdales s’écrivent avec des angles en <b>radians</b> (rad), l’unité du Système international. Un tour complet vaut \(2\pi\) radians, soit 360°.</p>
+  <div class="box prop">
+    <div class="box-h"><span class="tag">Propriété 1</span><h4>Conversion degrés – radians</h4></div>
+    <p>La mesure en radians est <b>proportionnelle</b> à la mesure en degrés :</p>
+    \[\boxed{\theta_{\text{rad}} = \theta_{\text{deg}} \times \frac{\pi}{180}} \qquad \theta_{\text{deg}} = \theta_{\text{rad}} \times \frac{180}{\pi}\]
+    <div class="tbl compact"><table>
+      <tr><th class="l">Degrés</th><td>0°</td><td>30°</td><td>45°</td><td>60°</td><td>90°</td><td>180°</td><td>270°</td><td>360°</td></tr>
+      <tr><th class="l">Radians</th><td>\(0\)</td><td>\(\frac{\pi}{6}\)</td><td>\(\frac{\pi}{4}\)</td><td>\(\frac{\pi}{3}\)</td><td>\(\frac{\pi}{2}\)</td><td>\(\pi\)</td><td>\(\frac{3\pi}{2}\)</td><td>\(2\pi\)</td></tr>
+    </table></div>
+  </div>
+  <div class="call tip"><div class="lbl">Astuce</div>Retiens seulement <b>180° = π rad</b>. Tout le reste s’en déduit : 90° c’est la moitié, donc π/2 ; 60° c’est un tiers, donc π/3 ; 45° c’est un quart, donc π/4.</div>
+  <div data-sim="degrad"></div>
+  <div class="call warn"><div class="lbl">Attention</div>La calculatrice doit être en mode <b>radian</b> (<code>RAD</code>) pour calculer \(\cos(\omega t)\). En mode degré, le résultat est faux <b>sans aucun message d’erreur</b>. En Python, <code>math.cos</code> et <code>numpy.cos</code> travaillent toujours en radians.</div>
+
+  <h3 class="sub"><span class="k">2</span>Le cercle trigonométrique</h3>
+  <div class="box def">
+    <div class="box-h"><span class="tag">Définition 1</span><h4>Cosinus et sinus d’un angle</h4></div>
+    <p>Sur le cercle trigonométrique (rayon 1, parcouru dans le <b>sens inverse des aiguilles d’une montre</b>), on place le point \(M\) tel que l’angle \((\vec{\imath}, \overrightarrow{OM})\) vaille \(\theta\). Alors :</p>
+    <ul class="clean"><li>\(\cos\theta\) est l’<b>abscisse</b> de \(M\) (sa position horizontale) ;</li><li>\(\sin\theta\) est l’<b>ordonnée</b> de \(M\) (sa hauteur).</li></ul>
+  </div>
+  <p>Quand \(M\) tourne à vitesse constante, sa hauteur monte puis descend en vague : c’est la <b>sinusoïde</b>. Une tension sinusoïdale n’est rien d’autre que la projection d’un point qui tourne régulièrement. Lance l’animation pour le voir :</p>
+  <div class="sim">
+    <div class="sim-h"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="12" r="6"/><path d="M15 12c2-5 4-5 6 0"/></svg></span><div><div class="over">Simulation · Figure 1</div><h4>Du cercle à la sinusoïde</h4><p>Fais tourner \(M\) avec le curseur ou le bouton lecture. La hauteur du point (en rouge) se reporte à droite et dessine \(\sin\theta\). Le segment vert, c’est \(\cos\theta\).</p></div></div>
+    <div class="sim-body" data-sim="trig"></div>
+  </div>
+  <div class="tbl"><table>
+    <tr><th>\(\theta\)</th><th>\(0\)</th><th>\(\frac{\pi}{6}\)</th><th>\(\frac{\pi}{4}\)</th><th>\(\frac{\pi}{3}\)</th><th>\(\frac{\pi}{2}\)</th><th>\(\pi\)</th><th>\(\frac{3\pi}{2}\)</th></tr>
+    <tr><th>\(\cos\theta\)</th><td>1</td><td>\(\frac{\sqrt{3}}{2}\approx 0{,}87\)</td><td>\(\frac{\sqrt{2}}{2}\approx 0{,}71\)</td><td>\(\frac{1}{2}\)</td><td>0</td><td>−1</td><td>0</td></tr>
+    <tr><th>\(\sin\theta\)</th><td>0</td><td>\(\frac{1}{2}\)</td><td>\(\frac{\sqrt{2}}{2}\approx 0{,}71\)</td><td>\(\frac{\sqrt{3}}{2}\approx 0{,}87\)</td><td>1</td><td>0</td><td>−1</td></tr>
+    <caption><b>Table 1</b> – Valeurs remarquables à connaître.</caption>
+  </table></div>
+  <div class="call tip"><div class="lbl">Astuce</div>Pour le sinus de 0°, 30°, 45°, 60°, 90°, écris \(\frac{\sqrt{0}}{2}, \frac{\sqrt{1}}{2}, \frac{\sqrt{2}}{2}, \frac{\sqrt{3}}{2}, \frac{\sqrt{4}}{2}\), soit 0 ; 0,5 ; 0,71 ; 0,87 ; 1. Le cosinus, c’est <b>la même liste à l’envers</b>.</div>
+
+  <h3 class="sub"><span class="k">3</span>Propriétés des fonctions cosinus et sinus</h3>
+  <figure class="fig"><canvas data-fig="cossin" style="aspect-ratio:2.3"></canvas>
+    <figcaption><b>Figure 2</b> – Les fonctions cosinus (bleu) et sinus (rouge) ont la même forme, décalée de \(\pi/2\).</figcaption></figure>
+  <div class="box prop">
+    <div class="box-h"><span class="tag">Propriété 2</span><h4>Propriétés à connaître</h4></div>
+    <p>Pour tout réel \(x\) (en radians) :</p>
+    <ol class="clean">
+      <li><b>Bornes</b> : \(-1 \leq \cos x \leq 1\) et \(-1 \leq \sin x \leq 1\).</li>
+      <li><b>Périodicité</b> : \(\cos(x+2\pi)=\cos x\) et \(\sin(x+2\pi)=\sin x\). Les deux fonctions sont <b>périodiques de période \(2\pi\)</b>.</li>
+      <li><b>Parité</b> : \(\cos(-x)=\cos x\) (fonction paire) et \(\sin(-x)=-\sin x\) (fonction impaire).</li>
+      <li><b>Décalage de \(\pi/2\)</b> : \(\sin x = \cos\left(x-\frac{\pi}{2}\right)\) et \(\cos x = \sin\left(x+\frac{\pi}{2}\right)\). Le sinus est un cosinus « en retard » d’un quart de tour.</li>
+      <li><b>Décalage de \(\pi\)</b> : \(\cos(x+\pi)=-\cos x\) et \(\sin(x+\pi)=-\sin x\). Changer le signe revient à décaler d’un demi-tour.</li>
+      <li><b>Relation fondamentale</b> : \(\cos^2 x + \sin^2 x = 1\).</li>
+      <li><b>Carré du cosinus</b> : \(\cos^2 x = \frac{1+\cos(2x)}{2}\) (utile pour la valeur efficace, partie VIII).</li>
+    </ol>
+  </div>
+  <div class="call note"><div class="lbl">Remarque</div>D’après les propriétés 4 et 5, sinus, cosinus et leurs opposés ont <b>exactement la même forme</b>. Seule leur position sur l’axe horizontal change. C’est pour ça qu’on parle de signal « sinusoïdal », qu’il s’écrive avec un sinus ou un cosinus.</div>
+  <div class="call tip"><div class="lbl">Astuce</div>La relation \(\cos^2x+\sin^2x=1\), c’est <b>Pythagore</b> dans le cercle : \(M\) est à distance 1 de \(O\), avec un côté horizontal \(\cos x\) et un côté vertical \(\sin x\).</div>
+
+  <h3 class="sub"><span class="k">4</span>Deux formules utiles en électronique</h3>
+  <div class="box prop">
+    <div class="box-h"><span class="tag">Propriété 3</span><h4>Produit et somme de cosinus</h4></div>
+    <p>Pour tous réels \(a\) et \(b\) :</p>
+    \[\cos a \cos b = \frac{1}{2}\left[\cos(a-b)+\cos(a+b)\right] \qquad \cos a + \cos b = 2\cos\left(\frac{a+b}{2}\right)\cos\left(\frac{a-b}{2}\right)\]
+  </div>
+  <div class="call note"><div class="lbl">Remarque</div>La première formule explique pourquoi un <b>multiplieur</b> fait apparaître de nouvelles fréquences (la somme et la différence). Tu la retrouveras en 2<sup>e</sup> année avec la modulation. La seconde explique les <b>battements</b> qu’on entend quand deux sons de fréquences très proches se superposent (deux guitares légèrement désaccordées, par exemple).</div>
+  <div class="sim">
+    <div class="sim-h"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 12c1.5-6 3-6 4.5 0s3 6 4.5 0 3-6 4.5 0 3 6 4.5 0 1.5-3 2-2"/></svg></span><div><div class="over">Simulation · Bonus</div><h4>Entends les battements</h4><p>Deux sons de 440 Hz et \(440+\Delta f\) Hz s’ajoutent. Leur somme « pulse » \(\Delta f\) fois par seconde : c’est la formule \(\cos a+\cos b\). Mets le son et rapproche les fréquences.</p></div></div>
+    <div class="sim-body" data-sim="beats"></div>
+  </div>
+</section>
+
+<!-- ============================ II ============================ -->
+<section class="ch wrap" id="ch2" data-n="II" data-title="Les vecteurs" data-kw="norme coordonnees pythagore parallelogramme fresnel">
+  <div class="ch-head"><div class="eyebrow"><span class="roman">II</span> Partie A · Rappels mathématiques</div>
+  <h2 class="ch-title">Les vecteurs</h2></div>
+  <div class="key"><div class="lbl">L’idée clé</div><p>Un vecteur, c’est une <b>longueur</b> et une <b>orientation</b>. En électricité, il représente une tension sinusoïdale : sa longueur est la valeur efficace, son angle est la phase.</p></div>
+  <p>Un vecteur représente une grandeur qui a une longueur et une orientation. En électricité, on s’en sert pour représenter une tension ou un courant sinusoïdal : c’est la <b>représentation de Fresnel</b> (partie IX). Les nombres complexes de la partie suivante ne sont rien d’autre que des vecteurs <b>avec lesquels on peut calculer</b>.</p>
+
+  <h3 class="sub"><span class="k">1</span>Caractéristiques d’un vecteur</h3>
+  <div class="box def">
+    <div class="box-h"><span class="tag">Définition 2</span><h4>Vecteur</h4></div>
+    <p>Un vecteur \(\vec{u}=\overrightarrow{AB}\) est défini par :</p>
+    <ul class="clean"><li>sa <b>direction</b> : celle de la droite \((AB)\) ;</li><li>son <b>sens</b> : de \(A\) vers \(B\) (indiqué par la flèche) ;</li><li>sa <b>norme</b> (sa longueur), notée \(\|\vec{u}\|\) ou \(AB\), toujours positive.</li></ul>
+    <p>Deux vecteurs qui ont même direction, même sens et même norme sont <b>égaux</b>, même s’ils ne partent pas du même point : on peut déplacer un vecteur sans le changer.</p>
+  </div>
+
+  <h3 class="sub"><span class="k">2</span>Coordonnées, norme et angle</h3>
+  <p>Dans un repère orthonormé, on repère un vecteur par ses <b>coordonnées</b> \(\vec{u}\vecc{x}{y}\) : \(x\) est son déplacement horizontal, \(y\) son déplacement vertical. Pour \(\overrightarrow{AB}\), \(x=x_B-x_A\) et \(y=y_B-y_A\).</p>
+  <div class="box prop">
+    <div class="box-h"><span class="tag">Propriété 4</span><h4>Norme et angle d’un vecteur</h4></div>
+    <p>Pour un vecteur \(\vec{u}\vecc{x}{y}\) faisant l’angle \(\theta\) avec l’axe horizontal :</p>
+    \[\boxed{\|\vec{u}\| = \sqrt{x^2+y^2}} \qquad x=\|\vec{u}\|\cos\theta \qquad y=\|\vec{u}\|\sin\theta \qquad \tan\theta=\frac{y}{x}\]
+    <p>La norme vient du <b>théorème de Pythagore</b> ; les coordonnées sont les <b>projections</b> du vecteur sur les axes.</p>
+  </div>
+  <figure class="fig two">
+    <canvas data-fig="veccoord" style="aspect-ratio:1.25"></canvas>
+    <canvas data-fig="vecsum" style="aspect-ratio:1.25"></canvas>
+    <figcaption><b>Figure 3</b> – Coordonnées d’un vecteur : ses projections sur les axes. <b>Figure 4</b> – Somme de deux vecteurs : bout à bout, ou règle du parallélogramme.</figcaption>
+  </figure>
+
+  <h3 class="sub"><span class="k">3</span>Opérations sur les vecteurs</h3>
+  <div class="box prop">
+    <div class="box-h"><span class="tag">Propriété 5</span><h4>Somme et produit par un nombre</h4></div>
+    <ul class="clean">
+      <li><b>Somme</b> : on place les vecteurs <b>bout à bout</b> (l’origine du second à l’extrémité du premier) ; la somme va de l’origine du premier à l’extrémité du second. En coordonnées, on ajoute les coordonnées : \(\vec{u}\vecc{x}{y}+\vec{v}\vecc{x'}{y'}=\vecc{x+x'}{y+y'}\).</li>
+      <li><b>Produit par un réel \(k\)</b> : \(k\vec{u}\vecc{kx}{ky}\) a la même direction que \(\vec{u}\), une norme multipliée par \(|k|\), le même sens si \(k\gt 0\), le sens opposé si \(k\lt 0\).</li>
+    </ul>
+  </div>
+  <div class="call warn"><div class="lbl">Attention</div>La norme d’une somme <b>n’est pas</b> la somme des normes : \(\|\vec{u}+\vec{v}\|\leq\|\vec{u}\|+\|\vec{v}\|\), avec égalité seulement si les vecteurs ont même direction et même sens. Deux vecteurs de même norme et de sens opposés ont une somme <b>nulle</b>. C’est exactement ce qui se passe pour deux tensions sinusoïdales en opposition de phase.</div>
+  <div class="call ex"><div class="lbl">Exemple</div>\(\vec{u}\vecc{3}{0}\) et \(\vec{v}\vecc{0}{4}\) sont perpendiculaires. Leur somme \(\vec{u}+\vec{v}\vecc{3}{4}\) a pour norme \(\sqrt{9+16}=5\), et non \(3+4=7\). Elle fait avec l’horizontale l’angle \(\theta=\arctan(4/3)\approx 53°\).</div>
+  <div class="call why"><div class="lbl">À quoi ça sert ?</div>Ce « 3 + 4 = 5 » va revenir partout : deux tensions en quadrature de 3 V et 4 V donnent 5 V (chapitre IX), et dans un circuit RC, \(U_R+U_C\neq U\) (chapitre X). Garde ce triangle 3-4-5 en tête.</div>
+</section>
+
+<!-- ============================ III ============================ -->
+<section class="ch wrap" id="ch3" data-n="III" data-title="Les nombres complexes" data-kw="complexe module argument exponentielle euler j conjugue">
+  <div class="ch-head"><div class="eyebrow"><span class="roman">III</span> Partie A · Rappels mathématiques</div>
+  <h2 class="ch-title">Les nombres complexes</h2></div>
+  <div class="key"><div class="lbl">L’idée clé</div><p>Un nombre complexe, c’est un vecteur avec lequel on calcule. On fait les <b>sommes en forme algébrique</b> et les <b>produits ou quotients en forme exponentielle</b>.</p></div>
+  <p>Calculer avec des sinusoïdes (sommes, déphasages, circuits avec condensateurs et bobines) devient vite pénible avec des cosinus. Les <b>nombres complexes</b> transforment ces calculs en opérations simples sur des nombres.</p>
+
+  <h3 class="sub"><span class="k">1</span>Forme algébrique</h3>
+  <div class="box def">
+    <div class="box-h"><span class="tag">Définition 3</span><h4>Nombre complexe</h4></div>
+    <p>Il existe un nombre, noté \(j\), dont le carré vaut \(-1\) : \(j^2=-1\). Un <b>nombre complexe</b> s’écrit sous <b>forme algébrique</b> :</p>
+    \[\boxed{\underline{z}=a+jb} \qquad a=\mathrm{Re}(\underline{z})~\text{(partie réelle)},\quad b=\mathrm{Im}(\underline{z})~\text{(partie imaginaire)}\]
+    <p>avec \(a\) et \(b\) réels. On <b>souligne</b> les grandeurs complexes : \(\underline{z}\), \(\underline{U}\), \(\underline{Z}\)…</p>
+  </div>
+  <div class="call warn"><div class="lbl">Attention</div>En mathématiques, ce nombre est noté \(i\). En électricité, on le note \(j\), car \(i\) désigne déjà l’intensité du courant.</div>
+  <p>On représente \(\underline{z}=a+jb\) par le point \(M\) de coordonnées \((a\,;\,b)\) dans le <b>plan complexe</b>, ou par le <b>vecteur</b> \(\overrightarrow{OM}\) (figure 5 ci-dessous, interactive).</p>
+
+  <h3 class="sub"><span class="k">2</span>Module et argument</h3>
+  <div class="box def">
+    <div class="box-h"><span class="tag">Définition 4</span><h4>Module et argument</h4></div>
+    <ul class="clean">
+      <li>Le <b>module</b> de \(\underline{z}\) est la longueur du vecteur \(\overrightarrow{OM}\) : \(\boxed{|\underline{z}|=r=\sqrt{a^2+b^2}}\) (toujours positif).</li>
+      <li>L’<b>argument</b> de \(\underline{z}\) est l’angle \(\theta=\arg(\underline{z})\) entre l’axe des réels et le vecteur \(\overrightarrow{OM}\), en radians (ou en degrés).</li>
+    </ul>
+    <p>Réciproquement : \(a=r\cos\theta\) et \(b=r\sin\theta\).</p>
+  </div>
+  <div class="sim">
+    <div class="sim-h"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12h18M12 3v18"/><path d="M12 12l6-6"/><circle cx="18" cy="6" r="1.6" fill="currentColor"/></svg></span><div><div class="over">Simulation · Figure 5</div><h4>Le plan complexe</h4><p><b>Fais glisser le point</b>. Observe le module, l’argument, et surtout le calcul de l’argument quand \(a\lt 0\) (méthode 1). Teste « × j » : le vecteur tourne d’un quart de tour.</p></div></div>
+    <div class="sim-body" data-sim="complex"></div>
+  </div>
+  <div class="box meth">
+    <div class="box-h"><span class="tag">Méthode 1</span><h4>Calculer l’argument</h4></div>
+    <ul class="clean">
+      <li>Si \(a\gt 0\) (point à droite de l’axe imaginaire) : \(\theta=\arctan\left(\frac{b}{a}\right)\).</li>
+      <li>Si \(a\lt 0\) (point à gauche) : \(\theta=\arctan\left(\frac{b}{a}\right)+\pi\) (ou \(-\pi\), c’est le même angle).</li>
+      <li>Cas à connaître : \(\arg(j)=+\frac{\pi}{2}\) ; \(\arg(-j)=-\frac{\pi}{2}\) ; \(\arg(-1)=\pi\) ; \(\arg(R)=0\) pour un réel \(R\gt 0\).</li>
+    </ul>
+    <p><b>Fais toujours un petit schéma</b> pour savoir dans quel quart du plan se trouve le point : la calculatrice donne \(\arctan\) entre \(-\pi/2\) et \(\pi/2\) seulement.</p>
+  </div>
+  <div class="call ex"><div class="lbl">Exemple</div>
+    \(\underline{z}=3+4j\) : \(|\underline{z}|=\sqrt{9+16}=5\) et \(\theta=\arctan(4/3)\approx 0{,}927~\text{rad}\approx 53{,}1°\).<br>
+    \(\underline{z}'=-1{,}5-j\) : \(|\underline{z}'|=\sqrt{2{,}25+1}\approx 1{,}80\) ; \(a\lt 0\) donc \(\theta'=\arctan\left(\frac{-1}{-1{,}5}\right)-180°\approx 33{,}7°-180°=-146{,}3°\).
+  </div>
+
+  <h3 class="sub"><span class="k">3</span>Forme exponentielle (ou polaire)</h3>
+  <div class="box def">
+    <div class="box-h"><span class="tag">Définition 5</span><h4>Forme exponentielle</h4></div>
+    <p>Un nombre complexe de module \(r\) et d’argument \(\theta\) s’écrit :</p>
+    \[\boxed{\underline{z}=r\,e^{j\theta}=r\cos\theta+j\,r\sin\theta} \qquad \text{noté aussi}\quad \underline{z}=[\,r\,;\,\theta\,]\]
+    <p>En particulier : \(e^{j\theta}=\cos\theta+j\sin\theta\) (<b>formule d’Euler</b>), \(j=e^{j\pi/2}\), \(-1=e^{j\pi}\).</p>
+  </div>
+  <div class="call tip"><div class="lbl">Astuce</div>\(e^{j\theta}\), c’est simplement « le point du cercle trigonométrique à l’angle \(\theta\) ». Multiplier par \(r\) l’éloigne du centre. La forme exponentielle dit donc : <b>« va à la distance \(r\), dans la direction \(\theta\) »</b>.</div>
+
+  <h3 class="sub"><span class="k">4</span>Opérations</h3>
+  <div class="box prop">
+    <div class="box-h"><span class="tag">Propriété 6</span><h4>Règles de calcul</h4></div>
+    <ul class="clean">
+      <li><b>Somme</b> : en forme algébrique, on ajoute parties réelles et parties imaginaires : \((a+jb)+(c+jd)=(a+c)+j(b+d)\).</li>
+      <li><b>Produit</b> : en forme exponentielle, on <b>multiplie les modules</b> et on <b>ajoute les arguments</b> : \(r_1e^{j\theta_1}\times r_2e^{j\theta_2}=r_1r_2\,e^{j(\theta_1+\theta_2)}\).</li>
+      <li><b>Quotient</b> : on <b>divise les modules</b> et on <b>soustrait les arguments</b> : \(\frac{r_1e^{j\theta_1}}{r_2e^{j\theta_2}}=\frac{r_1}{r_2}e^{j(\theta_1-\theta_2)}\).</li>
+      <li><b>Multiplier par \(j\)</b> fait tourner le vecteur de \(+\pi/2\) ; <b>diviser par \(j\)</b> le fait tourner de \(-\pi/2\) : \(\frac{1}{j}=-j\).</li>
+      <li><b>Conjugué</b> : \(\overline{\underline{z}}=a-jb\) ; on a \(\underline{z}\,\overline{\underline{z}}=a^2+b^2=|\underline{z}|^2\).</li>
+    </ul>
+  </div>
+  <div class="call ex"><div class="lbl">Exemple</div>
+    Avec \(\underline{z}_1=2e^{j\pi/3}\) et \(\underline{z}_2=4e^{-j\pi/6}\) : \(\underline{z}_1\underline{z}_2=8e^{j\pi/6}\) et \(\frac{\underline{z}_1}{\underline{z}_2}=0{,}5\,e^{j\pi/2}=0{,}5\,j\).<br>
+    Module d’un quotient : \(\left|\frac{1}{1+j}\right|=\frac{1}{|1+j|}=\frac{1}{\sqrt{2}}\approx 0{,}707\) et \(\arg\left(\frac{1}{1+j}\right)=0-\frac{\pi}{4}=-\frac{\pi}{4}\). Ce calcul reviendra au chapitre sur les filtres !
+  </div>
+  <div class="call tip"><div class="lbl">Astuce</div><b>« + » → algébrique, « × ÷ » → exponentielle.</b> Avant chaque calcul, demande-toi quelle opération tu fais, et convertis d’abord dans la bonne forme.</div>
+</section>
+
+<!-- ============================ IV ============================ -->
+<section class="ch wrap" id="ch4" data-n="IV" data-title="La dérivée" data-kw="derivee pente tangente vitesse de variation">
+  <div class="ch-head"><div class="eyebrow"><span class="roman">IV</span> Partie A · Rappels mathématiques</div>
+  <h2 class="ch-title">La dérivée</h2></div>
+  <div class="key"><div class="lbl">L’idée clé</div><p>La dérivée, c’est la <b>vitesse de variation</b> : la pente de la courbe. Une sinusoïde change le plus vite quand elle passe par zéro, et pas du tout à son sommet.</p></div>
+  <p>En électricité, les lois du condensateur et de la bobine font intervenir la <b>vitesse de variation</b> d’une tension ou d’un courant : c’est la dérivée.</p>
+
+  <h3 class="sub"><span class="k">1</span>Dérivée et vitesse de variation</h3>
+  <div class="box def">
+    <div class="box-h"><span class="tag">Définition 6</span><h4>Nombre dérivé</h4></div>
+    <p>Le <b>nombre dérivé</b> d’une fonction \(u(t)\) à l’instant \(t\) est la <b>pente de la tangente</b> à la courbe en ce point. Il mesure la vitesse de variation de \(u\) :</p>
+    \[u'(t)=\frac{\mathrm{d}u}{\mathrm{d}t}\approx\frac{\Delta u}{\Delta t}\quad\text{pour une petite durée }\Delta t.\]
+    <p>Si \(u\) est en volts et \(t\) en secondes, \(\frac{\mathrm{d}u}{\mathrm{d}t}\) s’exprime en volts par seconde (\(\mathrm{V}\,\mathrm{s}^{-1}\)).</p>
+  </div>
+  <div class="box prop">
+    <div class="box-h"><span class="tag">Propriété 7</span><h4>Lire le signe de la dérivée sur un graphique</h4></div>
+    <ul class="clean">
+      <li>\(u'(t)\gt 0\) : la courbe <b>monte</b> ; plus elle monte vite, plus la dérivée est grande ;</li>
+      <li>\(u'(t)\lt 0\) : la courbe <b>descend</b> ;</li>
+      <li>\(u'(t)=0\) : la tangente est horizontale, la courbe passe par un <b>maximum</b> ou un <b>minimum</b>.</li>
+    </ul>
+  </div>
+  <div class="sim">
+    <div class="sim-h"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 18c4-12 8-12 12-4"/><path d="M6 4l14 10"/></svg></span><div><div class="over">Simulation · Figure 6</div><h4>La tangente qui glisse</h4><p>Déplace le point sur \(u(t)\) (bleu). La tangente (verte) donne la pente, et la courbe pointillée rouge trace la dérivée. Constate qu’elle est <b>décalée d’un quart de période</b>.</p></div></div>
+    <div class="sim-body" data-sim="tangent"></div>
+  </div>
+
+  <h3 class="sub"><span class="k">2</span>Dérivées usuelles</h3>
+  <div class="box prop">
+    <div class="box-h"><span class="tag">Propriété 8</span><h4>Dérivées à connaître</h4></div>
+    <p>Dans le tableau, \(a\), \(k\), \(\omega\) et \(\varphi\) sont des constantes, et \(t\) la variable (le temps).</p>
+    <div class="tbl"><table>
+      <tr><th>Fonction \(u(t)\)</th><th>Dérivée \(\frac{\mathrm{d}u}{\mathrm{d}t}\)</th></tr>
+      <tr><td>\(k\) (constante)</td><td>\(0\)</td></tr>
+      <tr><td>\(a\,t\)</td><td>\(a\)</td></tr>
+      <tr><td>\(t^2\)</td><td>\(2t\)</td></tr>
+      <tr><td>\(e^{at}\)</td><td>\(a\,e^{at}\)</td></tr>
+      <tr><td>\(\cos(\omega t+\varphi)\)</td><td>\(-\omega\sin(\omega t+\varphi)\)</td></tr>
+      <tr><td>\(\sin(\omega t+\varphi)\)</td><td>\(\omega\cos(\omega t+\varphi)\)</td></tr>
+    </table></div>
+    <p><b>Règles</b> : la dérivée d’une somme est la somme des dérivées ; un facteur constant reste en facteur : \((k\,u)'=k\,u'\).</p>
+  </div>
+  <div class="call tip"><div class="lbl">Astuce</div>Dériver une sinusoïde, c’est <b>multiplier par \(\omega\)</b> et <b>avancer d’un quart de tour</b> (\(+\pi/2\)). Ce sera exactement le « × jω » du chapitre IX.</div>
+  <div class="call note"><div class="lbl">Remarque</div>Une tension continue a une dérivée nulle : elle ne varie pas. C’est pourquoi un condensateur, pour lequel \(i=C\frac{\mathrm{d}u}{\mathrm{d}t}\), ne laisse passer <b>aucun courant en régime continu</b> : il se comporte comme un interrupteur ouvert (partie X).</div>
+</section>
+
+<section class="wrap quiz-sec" id="quizA" data-n="✓" data-title="Quiz · Partie A">
+  <div class="quiz" data-quiz="A"></div>
+</section>
+</div>

@@ -1,0 +1,62 @@
+<a href="#objectifs" class="sr">Aller au contenu</a>
+<div class="backdrop" aria-hidden="true"></div>
+
+<!-- ======== Couche fonctionnelle : barre de navigation (verre) ======== -->
+<nav class="nav glass" aria-label="Navigation principale">
+  <button class="icon-btn toc-btn" id="tocBtn" aria-label="Ouvrir le sommaire">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+  </button>
+  <a class="brand" href="#top" aria-label="Retour en haut">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 12c2.5-7 5-7 7.5 0s5 7 7.5 0 3.5-5 5-3"/></svg>
+    <span>Ch. 4<span class="t-long"> · Régime alternatif</span></span>
+  </a>
+  <span class="sep" aria-hidden="true"></span>
+  <div class="links">
+    <a href="#partA" data-part="A"><span class="dot" style="background:var(--partA)"></span>A<span class="lbl-long"> · Maths</span></a>
+    <a href="#partB" data-part="B"><span class="dot" style="background:var(--partB)"></span>B<span class="lbl-long"> · Sinusoïdal</span></a>
+    <a href="#partC" data-part="C"><span class="dot" style="background:var(--partC)"></span>C<span class="lbl-long"> · Spectres</span></a>
+    <a href="#essentiel" data-part="R"><span class="dot" style="background:var(--orange-f)"></span>Réviser</a>
+  </div>
+  <span class="sep" aria-hidden="true"></span>
+  <button class="icon-btn" id="searchBtn" aria-label="Rechercher (Ctrl+K)" title="Rechercher (Ctrl+K)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+  </button>
+  <button class="icon-btn" id="themeBtn" aria-label="Changer de thème">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/></svg>
+  </button>
+</nav>
+
+<!-- ======== Sommaire (verre, plus opaque : grand élément) ======== -->
+<aside class="toc glass strong" id="toc" aria-label="Sommaire">
+  <div class="toc-top">
+    <b>Sommaire</b>
+    <div class="ring" aria-label="Progression de lecture">
+      <span id="ringPct">0 %</span>
+      <svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" stroke="var(--surface-3)"/><circle id="ringFg" cx="13" cy="13" r="11" stroke="var(--accent)" stroke-linecap="round" stroke-dasharray="69.1" stroke-dashoffset="69.1"/></svg>
+      <button class="icon-btn close" id="tocClose" aria-label="Fermer le sommaire" style="width:32px;height:32px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="scroll" id="tocScroll"></div>
+</aside>
+
+<!-- ======== Dock flottant (verre) ======== -->
+<div class="dock glass hide" id="dock" role="toolbar" aria-label="Raccourcis">
+  <button class="icon-btn" id="cardsBtn" aria-label="Aller aux flashcards" title="Flashcards">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><rect x="3" y="6" width="14" height="14" rx="3"/><path d="M7 6V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2"/></svg>
+  </button>
+  <button class="icon-btn" id="topBtn" aria-label="Revenir en haut" title="Haut de page">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+</div>
+
+<!-- ======== Recherche (présentation : verre) ======== -->
+<div class="scrim" id="scrim"></div>
+<div class="palette glass" id="palette" role="dialog" aria-modal="true" aria-label="Recherche">
+  <div class="field">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+    <input id="searchInp" placeholder="Chercher une notion : efficace, Fresnel, dBm, FFT…" aria-label="Rechercher une notion">
+    <kbd>Échap</kbd>
+  </div>
+  <div class="res" id="searchRes"></div>
+  <div class="hint"><span><kbd>↑</kbd> <kbd>↓</kbd> naviguer</span><span><kbd>Entrée</kbd> ouvrir</span></div>
+</div>

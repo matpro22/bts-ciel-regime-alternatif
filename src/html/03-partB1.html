@@ -1,0 +1,255 @@
+<!-- ===================================================================
+     PARTIE B — LE RÉGIME SINUSOÏDAL (V à VIII)
+     =================================================================== -->
+<div data-part="B" class="pB">
+<section class="part wrap" id="partB">
+  <span class="letter" aria-hidden="true">B</span>
+  <div class="over">Partie B</div>
+  <h2>Le régime sinusoïdal</h2>
+  <p class="lead">Le cœur du chapitre : décrire une tension sinusoïdale, la mesurer à l’oscilloscope, calculer ses valeurs moyenne et efficace, puis utiliser les complexes pour résoudre des circuits R, L, C et calculer des puissances.</p>
+  <div class="chips">
+    <a class="chip" href="#ch5"><b>V</b> La tension sinusoïdale</a>
+    <a class="chip" href="#ch6"><b>VI</b> Période, fréquence, pulsation</a>
+    <a class="chip" href="#ch7"><b>VII</b> L’oscilloscope</a>
+    <a class="chip" href="#ch8"><b>VIII</b> Moyenne et efficace</a>
+    <a class="chip" href="#ch9"><b>IX</b> Notation complexe</a>
+    <a class="chip" href="#ch10"><b>X</b> Impédances</a>
+    <a class="chip" href="#ch11"><b>XI</b> Puissance</a>
+    <a class="chip" href="#quizB"><b>✓</b> Quiz</a>
+  </div>
+</section>
+
+<!-- ============================ V ============================ -->
+<section class="ch wrap" id="ch5" data-n="V" data-title="La tension sinusoïdale" data-kw="amplitude crete a crete phase a l origine chronogramme expression">
+  <div class="ch-head"><div class="eyebrow"><span class="roman">V</span> Partie B · Le régime sinusoïdal</div>
+  <h2 class="ch-title">La tension sinusoïdale</h2></div>
+  <div class="key"><div class="lbl">L’idée clé</div><p>Trois nombres suffisent pour décrire n’importe quelle sinusoïde : sa <b>hauteur</b> \(\hat{U}\), sa <b>vitesse</b> \(\omega\) et son <b>point de départ</b> \(\varphi\).</p></div>
+  <p>Un <b>signal</b> électrique est une grandeur (le plus souvent une tension) qui varie au cours du temps et qui porte une information. Sa représentation en fonction du temps s’appelle un <b>chronogramme</b>. La sinusoïde joue un rôle à part : c’est la forme que délivrent le réseau électrique, les oscillateurs et les émetteurs radio. On verra dans la partie C que <b>tout signal périodique est une somme de sinusoïdes</b>. Un circuit alimenté par une tension sinusoïdale fonctionne en <b>régime sinusoïdal</b>.</p>
+
+  <h3 class="sub"><span class="k">1</span>Expression d’une tension sinusoïdale</h3>
+  <div class="box def">
+    <div class="box-h"><span class="tag">Définition 7</span><h4>Tension sinusoïdale</h4></div>
+    <p>Une tension sinusoïdale s’écrit :</p>
+    \[\boxed{u(t)=\hat{U}\cos(\omega t+\varphi)}\]
+    <ul class="clean">
+      <li>\(\hat{U}\) : l’<b>amplitude</b> (ou valeur maximale, valeur crête), en volts (V), toujours positive ; on la note aussi \(U_{\max}\) ;</li>
+      <li>\(\omega\) : la <b>pulsation</b>, en radians par seconde (\(\mathrm{rad}\,\mathrm{s}^{-1}\)) ;</li>
+      <li>\(\varphi\) : la <b>phase à l’origine</b>, en radians, qui fixe la valeur du signal à l’instant \(t=0\) ;</li>
+      <li>\(\omega t+\varphi\) : la <b>phase instantanée</b>, en radians.</li>
+    </ul>
+  </div>
+  <p>La tension varie entre \(-\hat{U}\) et \(+\hat{U}\), puisque le cosinus varie entre −1 et 1.</p>
+  <div class="box def">
+    <div class="box-h"><span class="tag">Définition 8</span><h4>Valeur crête à crête</h4></div>
+    <p>La <b>valeur crête à crête</b> \(U_{cc}\) (en anglais <i>peak to peak</i>, notée \(V_{pp}\) sur les appareils) est l’écart entre la valeur maximale et la valeur minimale du signal. Pour une sinusoïde :</p>
+    \[U_{cc}=u_{\max}-u_{\min}=2\hat{U}.\]
+  </div>
+  <div class="sim">
+    <div class="sim-h"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 12c2.5-7 5-7 7.5 0s5 7 7.5 0 3.5-5 5-3"/></svg></span><div><div class="over">Simulation · Figure 7</div><h4>Façonne ta sinusoïde</h4><p>Joue sur \(\hat{U}\), \(f\) et \(\varphi\). L’expression, le chronogramme et toutes les grandeurs se mettent à jour en direct. Repère où se lisent \(\hat{U}\), \(U_{cc}\), \(T\) et \(u(0)\).</p></div></div>
+    <div class="sim-body" data-sim="sine"></div>
+  </div>
+  <div class="call warn"><div class="lbl">Attention</div>Ne confonds pas \(\hat{U}\) (du zéro jusqu’au sommet) et \(U_{cc}\) (du creux jusqu’au sommet) : \(U_{cc}=2\hat{U}\). Les générateurs affichent presque toujours des \(V_{pp}\), donc des valeurs crête à crête.</div>
+
+  <h3 class="sub"><span class="k">2</span>La phase à l’origine</h3>
+  <p>La phase à l’origine \(\varphi\) est liée à la valeur de la tension à \(t=0\) : \(u(0)=\hat{U}\cos\varphi\).</p>
+  <ul class="clean">
+    <li>\(\varphi=0\) : la tension est maximale à \(t=0\) (le chronogramme « démarre » sur un sommet) ;</li>
+    <li>\(\varphi=-\frac{\pi}{2}\) : \(u(t)=\hat{U}\cos\left(\omega t-\frac{\pi}{2}\right)=\hat{U}\sin(\omega t)\), la tension est nulle et croissante à \(t=0\).</li>
+  </ul>
+  <div class="call note"><div class="lbl">Remarque</div>L’origine des temps est choisie arbitrairement (par exemple au déclenchement de l’oscilloscope). La phase à l’origine d’<b>un seul</b> signal n’a donc pas de sens physique ; seul compte le <b>déphasage</b> entre deux signaux de même fréquence (chapitre VII §3).</div>
+</section>
+
+<!-- ============================ VI ============================ -->
+<section class="ch wrap" id="ch6" data-n="VI" data-title="Période, fréquence et pulsation" data-kw="periode frequence pulsation hertz omega 50 Hz prefixes">
+  <div class="ch-head"><div class="eyebrow"><span class="roman">VI</span> Partie B · Le régime sinusoïdal</div>
+  <h2 class="ch-title">Période, fréquence et pulsation</h2></div>
+  <div class="key"><div class="lbl">L’idée clé</div><p>\(T\) est la durée d’un motif, \(f\) le nombre de motifs par seconde, \(\omega\) la vitesse de rotation sur le cercle. Si tu en connais une, tu connais les deux autres.</p></div>
+  <div class="box def">
+    <div class="box-h"><span class="tag">Définition 9</span><h4>Fréquence</h4></div>
+    <p>La <b>fréquence</b> \(f\) est le nombre de périodes par seconde. Elle s’exprime en <b>hertz</b> (Hz) :</p>
+    \[\boxed{f=\frac{1}{T}}\qquad f\text{ en Hz},\ T\text{ en s.}\]
+  </div>
+  <div class="box def">
+    <div class="box-h"><span class="tag">Définition 10</span><h4>Pulsation</h4></div>
+    <p>La <b>pulsation</b> \(\omega\) est la vitesse de rotation du point \(M\) sur le cercle trigonométrique : il fait un tour (\(2\pi\) radians) en une période \(T\), donc</p>
+    \[\boxed{\omega=\frac{2\pi}{T}=2\pi f}\qquad \omega\text{ en }\mathrm{rad}\,\mathrm{s}^{-1}.\]
+  </div>
+  <p>Une tension sinusoïdale s’écrit donc indifféremment :</p>
+  \[u(t)=\hat{U}\cos(\omega t+\varphi)=\hat{U}\cos(2\pi f t+\varphi)=\hat{U}\cos\left(\frac{2\pi}{T}t+\varphi\right).\]
+  <div class="call ex"><div class="lbl">Exemple</div>Le réseau électrique européen a une fréquence \(f=50~\mathrm{Hz}\). Sa période vaut \(T=\frac{1}{f}=\frac{1}{50}=0{,}020~\mathrm{s}=20~\mathrm{ms}\) et sa pulsation \(\omega=2\pi\times 50\approx 314~\mathrm{rad}\,\mathrm{s}^{-1}\).</div>
+  <div class="tbl"><table>
+    <tr><th class="l">Signal</th><th>Fréquence</th><th>Période</th></tr>
+    <tr><td class="l">Réseau électrique (Europe)</td><td>50 Hz</td><td>20 ms</td></tr>
+    <tr><td class="l">Sons audibles par l’oreille humaine</td><td>20 Hz à 20 kHz</td><td>50 ms à 50 µs</td></tr>
+    <tr><td class="l">Note « la » du diapason</td><td>440 Hz</td><td>2,27 ms</td></tr>
+    <tr><td class="l">Horloge d’un microcontrôleur (Arduino Uno)</td><td>16 MHz</td><td>62,5 ns</td></tr>
+    <tr><td class="l">Radio FM</td><td>88 MHz à 108 MHz</td><td>environ 10 ns</td></tr>
+    <tr><td class="l">Wi-Fi, Bluetooth</td><td>2,4 GHz</td><td>417 ps</td></tr>
+    <caption><b>Table 2</b> – Quelques ordres de grandeur.</caption>
+  </table></div>
+  <div class="call recall"><div class="lbl">Rappel</div>Préfixes : \(\mathrm{kHz}=10^3~\mathrm{Hz}\), \(\mathrm{MHz}=10^6~\mathrm{Hz}\), \(\mathrm{GHz}=10^9~\mathrm{Hz}\) ; \(\mathrm{ms}=10^{-3}~\mathrm{s}\), \(\mathrm{µs}=10^{-6}~\mathrm{s}\), \(\mathrm{ns}=10^{-9}~\mathrm{s}\).<br>Une fréquence en <b>kHz</b> correspond à une période en <b>ms</b>, une fréquence en <b>MHz</b> à une période en <b>µs</b>.</div>
+  <div class="sim">
+    <div class="sim-h"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg></span><div><div class="over">Outil</div><h4>Convertisseur \(f \leftrightarrow T \leftrightarrow \omega\)</h4><p>Tape n’importe laquelle des trois grandeurs (tu peux écrire <code>2k</code>, <code>16M</code>, <code>2,27m</code>…). Les deux autres se calculent, avec le détail.</p></div></div>
+    <div class="sim-body" data-sim="ftconv"></div>
+  </div>
+  <div class="box meth">
+    <div class="box-h"><span class="tag">Méthode 2</span><h4>Lire les caractéristiques sur l’expression littérale</h4></div>
+    <p>Pour \(u(t)=12\cos(628\,t+\pi/4)\) (en volts) :</p>
+    <ol class="clean">
+      <li>On identifie terme à terme avec \(\hat{U}\cos(\omega t+\varphi)\) : \(\hat{U}=12~\mathrm{V}\), \(\omega=628~\mathrm{rad}\,\mathrm{s}^{-1}\), \(\varphi=\pi/4~\mathrm{rad}\).</li>
+      <li>On en déduit \(U_{cc}=2\hat{U}=24~\mathrm{V}\).</li>
+      <li>\(f=\frac{\omega}{2\pi}=\frac{628}{2\pi}\approx 100~\mathrm{Hz}\), puis \(T=\frac{1}{f}=10~\mathrm{ms}\).</li>
+      <li>\(u(0)=12\cos(\pi/4)=12\times\frac{\sqrt{2}}{2}\approx 8{,}5~\mathrm{V}\).</li>
+    </ol>
+  </div>
+  <div class="call tip"><div class="lbl">Astuce</div>Si tu vois \(100\pi\) dans l’expression, c’est \(2\pi\times 50\) : c’est donc du <b>50 Hz</b>. Plus généralement, le nombre devant \(\pi\) divisé par 2 donne la fréquence.</div>
+</section>
+
+<!-- ============================ VII ============================ -->
+<section class="ch wrap" id="ch7" data-n="VII" data-title="Lecture à l’oscilloscope" data-kw="oscilloscope sensibilite base de temps divisions dephasage avance retard quadrature opposition DC AC couplage trigger">
+  <div class="ch-head"><div class="eyebrow"><span class="roman">VII</span> Partie B · Le régime sinusoïdal</div>
+  <h2 class="ch-title">Lecture d’une tension sur un oscilloscope</h2></div>
+  <div class="key"><div class="lbl">L’idée clé</div><p>L’oscilloscope est un traceur quadrillé. Pour mesurer, tu <b>comptes les carreaux</b> puis tu <b>multiplies par le calibre</b> : V/div à la verticale, s/div à l’horizontale.</p></div>
+
+  <h3 class="sub"><span class="k">1</span>L’écran de l’oscilloscope</h3>
+  <p>L’oscilloscope affiche le chronogramme d’une ou plusieurs tensions (ses <b>voies</b>, CH1, CH2…) mesurées par rapport à la masse. Son écran est quadrillé : en général <b>10 divisions</b> horizontalement et <b>8 divisions</b> verticalement, chaque division étant partagée en 5 sous-divisions sur les axes centraux.</p>
+  <div class="box def">
+    <div class="box-h"><span class="tag">Définition 11</span><h4>Réglages de l’oscilloscope</h4></div>
+    <ul class="clean">
+      <li>La <b>sensibilité verticale</b> (ou calibre, ou déviation verticale), en V/div, est la tension représentée par une division verticale. Chaque voie a sa propre sensibilité.</li>
+      <li>La <b>base de temps</b> (ou balayage), en s/div, est la durée représentée par une division horizontale. Elle est commune à toutes les voies.</li>
+      <li>Le <b>repère de masse</b> (flèche à gauche de l’écran) indique le niveau 0 V de chaque voie.</li>
+      <li>Le <b>déclenchement</b> (<i>trigger</i>) fixe le niveau et le front à partir duquel l’oscilloscope commence chaque balayage : bien réglé, il donne une image stable.</li>
+    </ul>
+  </div>
+  <div class="box prop">
+    <div class="box-h"><span class="tag">Propriété 9</span><h4>Convertir des divisions en grandeurs physiques</h4></div>
+    \[\text{tension}=\text{nombre de divisions verticales}\times\text{sensibilité verticale}\]
+    \[\text{durée}=\text{nombre de divisions horizontales}\times\text{base de temps}\]
+  </div>
+
+  <h3 class="sub"><span class="k">2</span>Mesurer l’amplitude et la période</h3>
+  <div class="sim" id="scopeSim">
+    <div class="sim-h"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="4" width="19" height="14" rx="2.5"/><path d="M5 13c1.5-5 3-5 4.5 0s3 5 4.5 0 3-5 4.5 0" stroke-linecap="round"/><path d="M8 21h8"/></svg></span><div><div class="over">Simulation · Figures 8, 9, 10 et 24</div><h4>Oscilloscope virtuel + générateur (GBF)</h4><p>Le GBF alimente la voie CH1, et la voie CH2 reçoit une copie déphasée. Change les calibres, passe en DC/AC, affiche les mesures automatiques ou la FFT. Puis relève les <b>défis</b> en bas : tu mesures, l’appareil corrige.</p></div></div>
+    <div class="sim-body" data-sim="scope"></div>
+  </div>
+  <div class="box meth">
+    <div class="box-h"><span class="tag">Méthode 3</span><h4>Lire une tension sinusoïdale à l’oscilloscope</h4></div>
+    <p>Sur la figure 8 (préréglage « Figure 8 » de l’oscilloscope ci-dessus : CH1 à 2 V/div, base de temps 0,5 ms/div) :</p>
+    <ol class="clean">
+      <li><b>Valeur crête à crête</b> : on compte les divisions entre le bas et le haut de la courbe. C’est plus précis que l’amplitude seule, car on n’a pas besoin du repère de masse : 5,2 div, donc \(U_{cc}=5{,}2\times 2=10{,}4~\mathrm{V}\).</li>
+      <li><b>Amplitude</b> : \(\hat{U}=\frac{U_{cc}}{2}=5{,}2~\mathrm{V}\) (on lit aussi 2,6 div au-dessus du repère de masse).</li>
+      <li><b>Période</b> : on mesure la durée de plusieurs périodes si possible, entre deux passages par zéro dans le même sens (plus nets que les sommets). \(T\) correspond à 4 div, donc \(T=4\times 0{,}5=2~\mathrm{ms}\).</li>
+      <li><b>Fréquence</b> : \(f=\frac{1}{T}=\frac{1}{2\times 10^{-3}~\mathrm{s}}=500~\mathrm{Hz}\).</li>
+    </ol>
+    <p>Expression de la tension : \(u(t)=5{,}2\sin(2\pi\times 500\,t)=5{,}2\sin(3142\,t)\) (l’origine des temps étant prise au bord gauche de l’écran).</p>
+  </div>
+  <div class="call note"><div class="lbl">Remarque</div><b>Bien choisir les réglages</b> : la courbe doit occuper la plus grande partie de la hauteur de l’écran <b>sans en sortir</b> (précision de lecture), et on affiche une à trois périodes. Les oscilloscopes numériques proposent aussi des <b>curseurs</b> (deux lignes que l’on place sur la courbe, l’écart s’affiche directement) et des <b>mesures automatiques</b> (<code>Freq</code>, <code>Period</code>, <code>Pk-Pk</code>, <code>Max</code>, <code>Mean</code>, <code>RMS</code>…). Il faut savoir vérifier qu’elles sont cohérentes avec l’écran.</div>
+
+  <h3 class="sub"><span class="k">3</span>Le déphasage entre deux signaux</h3>
+  <p>On considère deux tensions de <b>même fréquence</b> : \(u_1(t)=\hat{U}_1\cos(\omega t+\varphi_1)\) et \(u_2(t)=\hat{U}_2\cos(\omega t+\varphi_2)\).</p>
+  <div class="box def">
+    <div class="box-h"><span class="tag">Définition 12</span><h4>Déphasage</h4></div>
+    <p>Le <b>déphasage</b> de \(u_2\) par rapport à \(u_1\) est la différence de leurs phases : \(\Delta\varphi=\varphi_2-\varphi_1\) (en rad). Il est relié au <b>décalage temporel</b> \(\Delta t\) entre les deux courbes par la proportionnalité :</p>
+    \[\frac{|\Delta\varphi|}{2\pi}=\frac{\Delta t}{T}\quad\text{soit}\quad\boxed{|\Delta\varphi|=2\pi\frac{\Delta t}{T}}~\text{(en rad)}\quad\text{ou}\quad|\Delta\varphi|=360°\times\frac{\Delta t}{T}~\text{(en degrés)}.\]
+    <p>Une période complète correspond à un décalage de \(2\pi\), c’est-à-dire à aucun décalage visible.</p>
+  </div>
+  <div class="box meth">
+    <div class="box-h"><span class="tag">Méthode 4</span><h4>Mesurer un déphasage à l’oscilloscope</h4></div>
+    <p>Sur la figure 9 (préréglage « Figure 9 » : 1 V/div, 0,1 ms/div) :</p>
+    <ol class="clean">
+      <li>Mesurer la période \(T\) : 8 div, soit \(T=8\times 0{,}1=0{,}8~\mathrm{ms}\).</li>
+      <li>Mesurer le décalage \(\Delta t\) entre deux points homologues (deux maxima, ou deux passages par zéro dans le même sens) : 2 div, soit \(\Delta t=0{,}2~\mathrm{ms}\).</li>
+      <li>Calculer : \(|\Delta\varphi|=2\pi\times\frac{0{,}2}{0{,}8}=\frac{\pi}{2}~\mathrm{rad}=90°\).</li>
+      <li>Conclure sur le signe : \(u_2\) atteint son maximum <b>après</b> \(u_1\), donc \(u_2\) est <b>en retard</b> de \(\pi/2\) sur \(u_1\) : \(\Delta\varphi=\varphi_2-\varphi_1=-\frac{\pi}{2}\).</li>
+    </ol>
+  </div>
+  <div class="call tip"><div class="lbl">Astuce</div>Sur l’écran, le temps s’écoule de gauche à droite. <b>Celui qui arrive au sommet en premier (le plus à gauche) est en avance.</b> Pense à une course : le premier arrivé est devant.</div>
+  <div class="box prop">
+    <div class="box-h"><span class="tag">Propriété 10</span><h4>Cas particuliers</h4></div>
+    <ul class="clean">
+      <li>\(\Delta\varphi=0\) : les signaux sont <b>en phase</b> (maxima simultanés).</li>
+      <li>\(|\Delta\varphi|=\pi\) : les signaux sont <b>en opposition de phase</b> (le maximum de l’un coïncide avec le minimum de l’autre).</li>
+      <li>\(|\Delta\varphi|=\pi/2\) : les signaux sont <b>en quadrature</b> (l’un est maximal quand l’autre s’annule).</li>
+    </ul>
+  </div>
+
+  <h3 class="sub"><span class="k">4</span>Les modes DC et AC</h3>
+  <p>Une tension peut être la somme d’une tension continue \(U_0\) (la <b>composante continue</b>, ou <i>offset</i>) et d’une sinusoïde (la <b>composante alternative</b>) :</p>
+  \[u(t)=U_0+\hat{U}\cos(\omega t+\varphi).\]
+  <p>La tension varie alors entre \(U_0-\hat{U}\) et \(U_0+\hat{U}\). On rencontre ce cas, par exemple, à la sortie d’un capteur alimenté entre 0 V et 5 V, centrée sur 2,5 V.</p>
+  <div class="box def">
+    <div class="box-h"><span class="tag">Définition 13</span><h4>Couplage DC et AC d’une voie</h4></div>
+    <ul class="clean">
+      <li>En mode <b>DC</b> (<i>direct current</i>), l’oscilloscope affiche la tension complète \(u(t)\), composante continue comprise.</li>
+      <li>En mode <b>AC</b> (<i>alternating current</i>), un condensateur interne supprime la composante continue : l’oscilloscope n’affiche que la composante alternative, centrée sur le repère de masse.</li>
+    </ul>
+  </div>
+  <figure class="fig two">
+    <canvas data-fig="dcmode" style="aspect-ratio:1.25"></canvas>
+    <canvas data-fig="acmode" style="aspect-ratio:1.25"></canvas>
+    <figcaption><b>Figure 10</b> – La même tension \(u(t)=2+1{,}5\sin(\omega t)\) (en V), observée en mode <b>DC</b> (à gauche) puis en mode <b>AC</b> (à droite), CH1 à 1 V/div.</figcaption>
+  </figure>
+  <div class="call warn"><div class="lbl">Attention</div>Pour <b>mesurer</b> une tension, on travaille en mode <b>DC</b> : le mode AC fait « disparaître » la composante continue. Le mode AC sert à observer une petite variation superposée à une grande tension continue (l’ondulation d’une alimentation, par exemple), qu’on peut alors agrandir avec une sensibilité plus fine.</div>
+</section>
+
+<!-- ============================ VIII ============================ -->
+<section class="ch wrap" id="ch8" data-n="VIII" data-title="Valeur moyenne et valeur efficace" data-kw="moyenne efficace rms aire trms multimetre 230 V 325">
+  <div class="ch-head"><div class="eyebrow"><span class="roman">VIII</span> Partie B · Le régime sinusoïdal</div>
+  <h2 class="ch-title">Valeur moyenne et valeur efficace</h2></div>
+  <div class="key"><div class="lbl">L’idée clé</div><p>La <b>valeur moyenne</b>, c’est la composante continue : ce que mesure un voltmètre en DC. La <b>valeur efficace</b>, c’est la tension continue qui <b>chaufferait autant</b> une résistance.</p></div>
+
+  <h3 class="sub"><span class="k">1</span>Valeur moyenne</h3>
+  <div class="box def">
+    <div class="box-h"><span class="tag">Définition 14</span><h4>Valeur moyenne</h4></div>
+    <p>La <b>valeur moyenne</b> \(\langle u\rangle\) (notée aussi \(\overline{u}\) ou \(U_{moy}\)) d’une tension périodique est la valeur de la tension continue qui délimiterait, sur une période, la même aire algébrique sous la courbe :</p>
+    \[\langle u\rangle=\frac{\mathcal{A}}{T}=\frac{1}{T}\int_0^T u(t)\,\mathrm{d}t\]
+    <p>où \(\mathcal{A}\) est l’aire algébrique entre la courbe et l’axe des temps sur une période : les aires au-dessus de l’axe comptent <b>positivement</b>, celles en dessous <b>négativement</b>.</p>
+  </div>
+  <div class="call tip"><div class="lbl">Astuce</div>Imagine que la courbe est de l’eau dans un aquarium plat : la valeur moyenne, c’est le niveau de l’eau une fois qu’elle s’est <b>mise à plat</b>. Les « bosses » au-dessus de la moyenne remplissent exactement les « creux » en dessous.</div>
+  <div class="sim">
+    <div class="sim-h"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 18V7h6v11h4V7h6v11"/><path d="M2 13h20" stroke-dasharray="2 2"/></svg></span><div><div class="over">Simulation · Figures 11 et 12</div><h4>Aires, moyenne et efficace</h4><p>Choisis une forme d’onde. Les aires positives (vertes) et négatives (rouges) sont calculées en direct, avec la <b>moyenne</b> (orange) et la <b>valeur efficace</b> (violet). Affiche \(u^2\) pour comprendre d’où vient \(\hat{U}/\sqrt{2}\).</p></div></div>
+    <div class="sim-body" data-sim="areas"></div>
+  </div>
+  <div class="call ex"><div class="lbl">Exemple</div>Sur la figure 11 (préréglage « Figure 11 »), \(T=4~\mathrm{ms}\). Sur une période : \(\mathcal{A}=5\times 3+(-2)\times 1=13~\mathrm{V}\,\mathrm{ms}\), donc \(\langle u\rangle=\frac{13}{4}=3{,}25~\mathrm{V}\).</div>
+  <div class="box prop">
+    <div class="box-h"><span class="tag">Propriété 11</span><h4>Valeur moyenne d’une tension sinusoïdale</h4></div>
+    <p>Sur une période, les arches positive et négative d’une sinusoïde ont la même aire : elles se compensent. Donc :</p>
+    \[\left\langle\hat{U}\cos(\omega t+\varphi)\right\rangle=0\qquad\text{et}\qquad\left\langle U_0+\hat{U}\cos(\omega t+\varphi)\right\rangle=U_0.\]
+    <p><b>La valeur moyenne d’une tension est sa composante continue.</b> Une tension de valeur moyenne nulle est dite <b>alternative</b>.</p>
+  </div>
+  <div class="call note"><div class="lbl">Remarque</div>Un voltmètre (multimètre) en position <b>DC</b> (<code>V=</code> ou <code>V⎓</code>) mesure la valeur moyenne. Sur l’oscilloscope, c’est la mesure automatique <code>Mean</code>.</div>
+
+  <h3 class="sub"><span class="k">2</span>Valeur efficace</h3>
+  <p>Une tension alternative a une valeur moyenne nulle, et pourtant elle chauffe une résistance (un radiateur branché sur le secteur chauffe !). Il faut donc une autre grandeur pour caractériser son « effet » : la <b>valeur efficace</b>.</p>
+  <div class="box def">
+    <div class="box-h"><span class="tag">Définition 15</span><h4>Valeur efficace</h4></div>
+    <p>La <b>valeur efficace</b> \(U\) (notée aussi \(U_{\text{eff}}\), en anglais <i>RMS</i> pour <i>Root Mean Square</i>) d’une tension périodique est la valeur de la tension <b>continue</b> qui produirait le <b>même échauffement</b> (la même puissance moyenne) dans une résistance. Elle se calcule comme la racine carrée de la moyenne du carré :</p>
+    \[\boxed{U=\sqrt{\langle u^2\rangle}}\]
+  </div>
+  <div class="call tip"><div class="lbl">Astuce</div><b>RMS se lit à l’envers</b> : <i>Root</i> (racine) de la <i>Mean</i> (moyenne) du <i>Square</i> (carré). On calcule donc dans l’ordre <b>S → M → R</b> : on élève au carré, on fait la moyenne, puis on prend la racine.</div>
+  <div class="box prop">
+    <div class="box-h"><span class="tag">Propriété 12</span><h4>Valeur efficace d’une sinusoïde sans composante continue</h4></div>
+    <p>Pour \(u(t)=\hat{U}\cos(\omega t+\varphi)\) :</p>
+    \[\boxed{U=\frac{\hat{U}}{\sqrt{2}}\approx 0{,}707\,\hat{U}}\qquad\text{et réciproquement}\qquad\hat{U}=U\sqrt{2}.\]
+    <p><b>Démonstration</b> : d’après la propriété 7 de la partie I, \(u^2(t)=\hat{U}^2\cos^2(\omega t+\varphi)=\frac{\hat{U}^2}{2}+\frac{\hat{U}^2}{2}\cos(2\omega t+2\varphi)\). Le second terme est sinusoïdal, de moyenne nulle, donc \(\langle u^2\rangle=\frac{\hat{U}^2}{2}\) et \(U=\frac{\hat{U}}{\sqrt{2}}\).</p>
+  </div>
+  <figure class="fig"><canvas data-fig="usq" style="aspect-ratio:2.6"></canvas>
+    <figcaption><b>Figure 12</b> – Le carré d’une sinusoïde oscille entre 0 et \(\hat{U}^2\), à fréquence double ; sa moyenne vaut \(\hat{U}^2/2\).</figcaption></figure>
+  <div class="call ex"><div class="lbl">Exemple</div>Le « 230 V » du secteur est une <b>valeur efficace</b>. L’amplitude vaut \(\hat{U}=230\sqrt{2}\approx 325~\mathrm{V}\) et la valeur crête à crête \(U_{cc}\approx 650~\mathrm{V}\) !</div>
+  <div class="box prop">
+    <div class="box-h"><span class="tag">Propriété 13</span><h4>Valeur efficace avec composante continue</h4></div>
+    <p>Pour \(u(t)=U_0+\hat{U}\cos(\omega t+\varphi)\), les <b>carrés</b> des valeurs efficaces s’ajoutent :</p>
+    \[U^2=U_0^2+\left(\frac{\hat{U}}{\sqrt{2}}\right)^2\qquad\text{soit}\qquad U=\sqrt{U_0^2+\frac{\hat{U}^2}{2}}.\]
+  </div>
+  <div class="call note"><div class="lbl">Remarque</div><b>Mesure au multimètre.</b> En position <b>AC</b> (<code>V~</code>), un multimètre mesure la valeur efficace de la seule composante alternative. Seuls les appareils <b>TRMS</b> (<i>True RMS</i>) donnent la vraie valeur efficace pour un signal non sinusoïdal ; les autres supposent le signal sinusoïdal et se trompent sinon. Certains TRMS ont une position <b>AC+DC</b> qui donne la valeur efficace complète.</div>
+  <div class="tbl"><table>
+    <tr><th class="l">Pour \(u(t)=U_0+\hat{U}\cos(\omega t+\varphi)\)</th><th>Expression</th><th>Appareil</th></tr>
+    <tr><td class="l">Valeur maximale</td><td>\(u_{\max}=U_0+\hat{U}\)</td><td>oscilloscope <code>Max</code></td></tr>
+    <tr><td class="l">Valeur crête à crête</td><td>\(U_{cc}=2\hat{U}\)</td><td>oscilloscope <code>Pk-Pk</code></td></tr>
+    <tr><td class="l">Valeur moyenne</td><td>\(\langle u\rangle=U_0\)</td><td>multimètre DC, oscilloscope <code>Mean</code></td></tr>
+    <tr><td class="l">Valeur efficace de la composante alternative</td><td>\(\hat{U}/\sqrt{2}\)</td><td>multimètre AC</td></tr>
+    <tr><td class="l">Valeur efficace complète</td><td>\(\sqrt{U_0^2+\hat{U}^2/2}\)</td><td>multimètre TRMS AC+DC, oscilloscope <code>RMS</code></td></tr>
+    <caption><b>Table 3</b> – Récapitulatif des grandeurs caractéristiques et de leur mesure.</caption>
+  </table></div>
+</section>
